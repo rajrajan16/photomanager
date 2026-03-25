@@ -904,9 +904,10 @@ function render(files){
       img.style.cssText='width:100%;display:none;';
       img.onload=()=>{ placeholder.style.display='none'; img.style.display='block'; const r=getRot(f); if(r) applyImgRot(img,r); };
 
-      // Mark for lazy loading
-      img._lazySrc=()=>getBlobUrl(f);
-      lazyImgs.push(img);
+      // Mark for lazy loading — observe the visible placeholder, not the hidden img
+      placeholder._lazyImg=img;
+      placeholder._lazySrc=()=>getBlobUrl(f);
+      lazyImgs.push(placeholder);
 
       const rot=getRot(f);
       const badge=document.createElement('div'); badge.className='rot-badge';
@@ -960,9 +961,14 @@ function render(files){
   _imgObserver=new IntersectionObserver(entries=>{
     entries.forEach(e=>{
       if(!e.isIntersecting) return;
-      const img=e.target;
-      if(img._lazySrc){ img.src=img._lazySrc(); delete img._lazySrc; }
-      _imgObserver.unobserve(img);
+      const el=e.target;
+      if(el._lazySrc){
+        const img=el._lazyImg||el;
+        img.src=el._lazySrc();
+        delete el._lazySrc;
+        delete el._lazyImg;
+      }
+      _imgObserver.unobserve(el);
     });
   },{rootMargin:'800px 0px'});
 
