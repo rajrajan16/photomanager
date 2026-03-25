@@ -50,6 +50,10 @@ header{display:flex;align-items:center;justify-content:space-between;padding:22p
 .cta:hover{opacity:.85}
 .note{margin-top:20px;font-size:10px;color:var(--muted);letter-spacing:.08em}
 .warnbox{margin-top:16px;padding:10px 20px;border:1px solid var(--danger);color:#c97070;font-size:10px;display:none}
+#drop-zone{margin-top:28px;border:1px dashed var(--border);padding:22px 48px;
+  font-size:10px;color:var(--muted);letter-spacing:.2em;text-transform:uppercase;
+  transition:all .2s;cursor:default}
+#drop-zone.drag-over{border-color:var(--accent);color:var(--accent);background:var(--accent-bg)}
 
 /* ── SCANNING ── */
 #scanning{display:none;flex-direction:column;align-items:center;justify-content:center;
@@ -294,10 +298,11 @@ header{display:flex;align-items:center;justify-content:space-between;padding:22p
 <div id="landing" style="display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:calc(100vh - 69px);text-align:center;padding:60px">
   <div class="eyebrow">Your memories, beautifully organized</div>
   <h1 class="hero-h">Your <em>Photos</em>,<br>Rediscovered.</h1>
-  <p class="hero-p">Select your external hard drive.<br>Scan, browse, then organize by date or place.</p>
+  <p class="hero-p">Select a folder or drag it straight onto this page.<br>Scan, browse, then organize by date or place.</p>
   <button class="cta" onclick="openDrive()">
     <span>💾</span><span>Select Drive or Folder</span>
   </button>
+  <div id="drop-zone">⬇ or drag &amp; drop a folder here</div>
   <p class="note">100% private — everything runs in your browser, nothing is uploaded.</p>
   <div class="warnbox" id="warnbox">⚠ Requires Chrome or Edge 86+. Safari is not supported.</div>
 </div>
@@ -573,7 +578,10 @@ async function openDrive(){
   let dh;
   try{ dh=await window.showDirectoryPicker({mode:'readwrite'}); }
   catch(e){ return; }
+  startScan(dh);
+}
 
+async function startScan(dh){
   rootDirHandle=dh;
   allFolders={}; curFiles=[]; scanCount=0; folderCount=0; lastUIUpdate=0;
   _scanSemaphore=0; _scanQueue.length=0;
@@ -587,6 +595,40 @@ async function openDrive(){
   await sleep(350);
   buildLibrary();
 }
+
+// ── DRAG & DROP ──
+;(function(){
+  const dz=document.getElementById('drop-zone');
+  const landing=document.getElementById('landing');
+  function over(e){ e.preventDefault(); dz.classList.add('drag-over'); }
+  function out(e){ dz.classList.remove('drag-over'); }
+  async function drop(e){
+    e.preventDefault(); dz.classList.remove('drag-over');
+    const items=[...e.dataTransfer.items];
+    for(const item of items){
+      if(item.kind==='file'){
+        try{
+          const entry=await item.getAsFileSystemHandle();
+          if(entry&&entry.kind==='directory'){
+            // request readwrite by re-querying — drag gives readonly, try readwrite
+            try{
+              await entry.requestPermission({mode:'readwrite'});
+            }catch(err){}
+            startScan(entry);
+            return;
+          }
+        }catch(err){}
+      }
+    }
+    alert('Please drop a folder, not individual files.');
+  }
+  landing.addEventListener('dragover', over);
+  landing.addEventListener('dragleave', out);
+  landing.addEventListener('drop', drop);
+  dz.addEventListener('dragover', over);
+  dz.addEventListener('dragleave', out);
+  dz.addEventListener('drop', drop);
+})();
 
 // ═══════════════════════════════════════════════════════
 // SCAN (stores handle for in-place moves)
@@ -809,16 +851,39 @@ function bulkClearRot(){
   doFilter();
 }
 
+// ── LAZY RENDER with IntersectionObserver ──
+let _imgObserver = null;
+const _blobCache = new Map();
+
+function getBlobUrl(f){
+  const k=rotKey(f);
+  if(!_blobCache.has(k)) _blobCache.set(k, URL.createObjectURL(f.file));
+  return _blobCache.get(k);
+}
+
 function render(files){
   _renderedFiles=files;
+
+  // Cleanup old observer and blob URLs
+  if(_imgObserver){ _imgObserver.disconnect(); _imgObserver=null; }
+  _blobCache.forEach(url=>URL.revokeObjectURL(url));
+  _blobCache.clear();
+
   const grid=document.getElementById('pgrid');
   const list=document.getElementById('plist');
   grid.innerHTML=''; list.innerHTML='';
+
   if(!files.length){
     grid.innerHTML='<div class="empty"><div class="eico">🌑</div><p>No media found</p></div>';
     return;
   }
+
   lbFiles=files.filter(f=>!f.isVid);
+
+  const gridFrag=document.createDocumentFragment();
+  const listFrag=document.createDocumentFragment();
+  const lazyImgs=[];
+
   files.forEach(f=>{
     const card=document.createElement('div');
     const isSel=selected.has(rotKey(f));
@@ -830,23 +895,32 @@ function render(files){
       card.innerHTML=`<div class="ph"><div class="ico">📷</div><span>HEIC</span></div><div class="pov"><span>${esc(f.name)}</span></div>`;
       if(!selMode) card.onclick=()=>openLb(f);
     } else {
+      // Placeholder div keeps column height while image loads
+      const placeholder=document.createElement('div');
+      placeholder.style.cssText='width:100%;padding-top:75%;background:var(--surface);';
+
       const img=document.createElement('img');
-      img.loading='lazy'; img.alt=f.name; img.src=URL.createObjectURL(f.file);
+      img.alt=f.name;
+      img.style.cssText='width:100%;display:none;';
+      img.onload=()=>{ placeholder.style.display='none'; img.style.display='block'; const r=getRot(f); if(r) applyImgRot(img,r); };
+
+      // Mark for lazy loading
+      img._lazySrc=()=>getBlobUrl(f);
+      lazyImgs.push(img);
+
       const rot=getRot(f);
-      if(rot) applyImgRot(img,rot);
       const badge=document.createElement('div'); badge.className='rot-badge';
       if(rot&&!selMode){ badge.textContent=rot+'°'; badge.style.display='block'; }
       const ov=document.createElement('div'); ov.className='pov';
       ov.innerHTML=`<span>${esc(f.name)}</span>`;
       const rb=document.createElement('div'); rb.className='prot';
       rb.innerHTML=`<button class="prot-btn" title="Rotate CCW">↺</button><button class="prot-btn" title="Rotate CW">↻</button>`;
-      rb.children[0].onclick=e=>{ e.stopPropagation(); setRot(f,getRot(f)-90); applyImgRot(img,getRot(f)); badge.textContent=getRot(f)+'°'; badge.style.display=getRot(f)?'block':'none'; };
-      rb.children[1].onclick=e=>{ e.stopPropagation(); setRot(f,getRot(f)+90); applyImgRot(img,getRot(f)); badge.textContent=getRot(f)+'°'; badge.style.display=getRot(f)?'block':'none'; };
-      card.appendChild(img); card.appendChild(badge); card.appendChild(ov); card.appendChild(rb);
+      rb.children[0].onclick=e=>{ e.stopPropagation(); setRot(f,getRot(f)-90); if(img.src) applyImgRot(img,getRot(f)); badge.textContent=getRot(f)+'°'; badge.style.display=getRot(f)&&!selMode?'block':'none'; };
+      rb.children[1].onclick=e=>{ e.stopPropagation(); setRot(f,getRot(f)+90); if(img.src) applyImgRot(img,getRot(f)); badge.textContent=getRot(f)+'°'; badge.style.display=getRot(f)&&!selMode?'block':'none'; };
+      card.appendChild(placeholder); card.appendChild(img); card.appendChild(badge); card.appendChild(ov); card.appendChild(rb);
       if(!selMode) card.onclick=()=>openLb(f);
     }
 
-    // Checkbox overlay (shown in sel mode)
     const chk=document.createElement('div'); chk.className='pchk';
     chk.textContent=isSel?'✓':'';
     card.appendChild(chk);
@@ -859,15 +933,15 @@ function render(files){
         updateBulkLabel();
       };
     }
+    gridFrag.appendChild(card);
 
-    grid.appendChild(card);
-
-    // List row
-    const row=document.createElement('div'); row.className='lrow'; row.onclick=()=>openLb(f);
+    // List row — lazy thumb too
+    const row=document.createElement('div'); row.className='lrow'; row.onclick=()=>{ if(!f.isVid) openLb(f); };
     if(!f.isVid&&!f.isHeic){
-      const th=document.createElement('img'); th.className='lth';
-      th.src=URL.createObjectURL(f.file); th.alt=f.name;
-      const rot=getRot(f); if(rot) th.style.transform=`rotate(${rot}deg)`;
+      const th=document.createElement('img'); th.className='lth'; th.alt=f.name;
+      th._lazySrc=()=>getBlobUrl(f);
+      th.onload=()=>{ const r=getRot(f); if(r) th.style.transform=`rotate(${r}deg)`; };
+      lazyImgs.push(th);
       row.appendChild(th);
     } else {
       const tp=document.createElement('div'); tp.className='lthp';
@@ -876,8 +950,23 @@ function render(files){
     const li=document.createElement('div'); li.className='li';
     li.innerHTML=`<div class="ln">${esc(f.name)}</div><div class="lp">${esc(f.path)}</div>`;
     const lsz=document.createElement('div'); lsz.className='lsz'; lsz.textContent=fmtSz(f.size);
-    row.appendChild(li); row.appendChild(lsz); list.appendChild(row);
+    row.appendChild(li); row.appendChild(lsz); listFrag.appendChild(row);
   });
+
+  grid.appendChild(gridFrag);
+  list.appendChild(listFrag);
+
+  // Single clean IntersectionObserver for all lazy images
+  _imgObserver=new IntersectionObserver(entries=>{
+    entries.forEach(e=>{
+      if(!e.isIntersecting) return;
+      const img=e.target;
+      if(img._lazySrc){ img.src=img._lazySrc(); delete img._lazySrc; }
+      _imgObserver.unobserve(img);
+    });
+  },{rootMargin:'800px 0px'});
+
+  lazyImgs.forEach(img=>_imgObserver.observe(img));
 }
 
 function setView(m){
@@ -896,7 +985,7 @@ function openLb(f){
 function renderLb(){
   const f=lbFiles[lbIdx]; if(!f)return;
   const img=document.getElementById('lb-img');
-  img.src=f.isHeic?'':URL.createObjectURL(f.file);
+  img.src=f.isHeic?'':getBlobUrl(f);
   const deg=getRot(f);
   img.style.transform=deg?`rotate(${deg}deg)`:'';
   document.getElementById('lb-rot-label').textContent=deg+'°';
