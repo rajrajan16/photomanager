@@ -15,10 +15,9 @@
 }
 *{margin:0;padding:0;box-sizing:border-box}
 body{background:var(--bg);color:var(--text);font-family:'DM Mono',monospace;min-height:100vh;overflow-x:hidden}
-body::before{content:'';position:fixed;inset:0;pointer-events:none;z-index:9999;opacity:.25;
+body::before{content:'';position:fixed;inset:0;pointer-events:none;z-index:9999;opacity:.22;
   background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.04'/%3E%3C/svg%3E")}
 
-/* ── HEADER ── */
 header{display:flex;align-items:center;justify-content:space-between;padding:22px 44px;
   border-bottom:1px solid var(--border);position:sticky;top:0;
   background:rgba(10,10,10,.94);backdrop-filter:blur(20px);z-index:200}
@@ -34,10 +33,10 @@ header{display:flex;align-items:center;justify-content:space-between;padding:22p
 .hbtn.accent{border-color:var(--accent);color:var(--accent)}
 .hbtn.accent:hover{background:var(--accent);color:var(--bg)}
 
-/* ── LANDING ── */
 #landing{display:flex;flex-direction:column;align-items:center;justify-content:center;
   min-height:calc(100vh - 69px);text-align:center;padding:60px;animation:fadeUp .9s ease}
 @keyframes fadeUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
 .eyebrow{font-size:10px;letter-spacing:.5em;color:var(--accent-dim);text-transform:uppercase;margin-bottom:26px}
 .hero-h{font-family:'Playfair Display',serif;font-size:clamp(44px,8vw,90px);font-weight:400;
   line-height:1.05;color:var(--white);margin-bottom:14px}
@@ -51,11 +50,9 @@ header{display:flex;align-items:center;justify-content:space-between;padding:22p
 .note{margin-top:20px;font-size:10px;color:var(--muted);letter-spacing:.08em}
 .warnbox{margin-top:16px;padding:10px 20px;border:1px solid var(--danger);color:#c97070;font-size:10px;display:none}
 #drop-zone{margin-top:28px;border:1px dashed var(--border);padding:22px 48px;
-  font-size:10px;color:var(--muted);letter-spacing:.2em;text-transform:uppercase;
-  transition:all .2s;cursor:default}
+  font-size:10px;color:var(--muted);letter-spacing:.2em;text-transform:uppercase;transition:all .2s}
 #drop-zone.drag-over{border-color:var(--accent);color:var(--accent);background:var(--accent-bg)}
 
-/* ── SCANNING ── */
 #scanning{display:none;flex-direction:column;align-items:center;justify-content:center;
   min-height:calc(100vh - 69px);gap:16px;text-align:center;padding:40px}
 .sc-label{font-size:10px;letter-spacing:.45em;text-transform:uppercase;color:var(--accent)}
@@ -66,7 +63,6 @@ header{display:flex;align-items:center;justify-content:space-between;padding:22p
 .prog-fill{height:100%;background:var(--accent);animation:indeter 1.5s ease-in-out infinite}
 @keyframes indeter{0%{transform:translateX(-100%) scaleX(.3)}100%{transform:translateX(500%) scaleX(.3)}}
 
-/* ── LIBRARY ── */
 #library{display:none}
 .toolbar{display:flex;align-items:center;justify-content:space-between;
   padding:15px 44px;border-bottom:1px solid var(--border);gap:14px;flex-wrap:wrap}
@@ -89,8 +85,31 @@ header{display:flex;align-items:center;justify-content:space-between;padding:22p
   font-family:'DM Mono',monospace;font-size:10px;letter-spacing:.2em;text-transform:uppercase;
   cursor:pointer;display:flex;align-items:center;gap:7px;transition:opacity .2s;white-space:nowrap}
 .org-btn:hover{opacity:.85}
+.org-btn.sec{background:transparent;border:1px solid var(--border);color:var(--dim)}
+.org-btn.sec:hover{border-color:var(--accent);color:var(--accent)}
 
-/* ── LAYOUT ── */
+/* Bulk rotate bar */
+#bulk-bar{display:none;align-items:center;gap:10px;padding:10px 44px;
+  background:var(--accent-bg);border-bottom:1px solid var(--accent-dim);flex-wrap:wrap}
+#bulk-bar.on{display:flex}
+.bulk-label{font-size:10px;letter-spacing:.15em;color:var(--accent);flex:1}
+.bulk-btn{padding:6px 14px;background:transparent;border:1px solid var(--accent-dim);color:var(--accent);
+  font-family:'DM Mono',monospace;font-size:10px;letter-spacing:.15em;cursor:pointer;transition:all .2s}
+.bulk-btn:hover{background:var(--accent);color:var(--bg)}
+.bulk-btn.danger{border-color:var(--danger);color:var(--danger)}
+.bulk-btn.danger:hover{background:var(--danger);color:#fff}
+
+/* Dupe bar */
+#dupe-bar{display:none;align-items:center;gap:10px;padding:10px 44px;
+  background:rgba(192,80,80,.06);border-bottom:1px solid #4a2020;flex-wrap:wrap}
+#dupe-bar.on{display:flex}
+.dupe-label{font-size:10px;letter-spacing:.15em;color:var(--danger);flex:1}
+.dupe-btn{padding:6px 14px;background:transparent;border:1px solid var(--accent-dim);color:var(--accent);
+  font-family:'DM Mono',monospace;font-size:10px;letter-spacing:.15em;cursor:pointer;transition:all .2s}
+.dupe-btn:hover{background:var(--accent);color:var(--bg)}
+.dupe-btn.danger{border-color:var(--danger);color:var(--danger)}
+.dupe-btn.danger:hover{background:var(--danger);color:#fff}
+
 .layout{display:flex}
 .sidebar{width:242px;min-width:242px;border-right:1px solid var(--border);
   padding:24px 0;position:sticky;top:69px;height:calc(100vh - 69px);overflow-y:auto}
@@ -107,17 +126,14 @@ header{display:flex;align-items:center;justify-content:space-between;padding:22p
 .fb{font-size:9px;color:var(--muted);background:var(--border);padding:2px 6px;flex-shrink:0;min-width:26px;text-align:center}
 .fi.on .fb{background:rgba(201,168,76,.22);color:var(--accent)}
 .content{flex:1;padding:32px 44px;min-width:0}
-.fhead{display:flex;align-items:baseline;gap:14px;margin-bottom:24px;
-  padding-bottom:16px;border-bottom:1px solid var(--border)}
+.fhead{display:flex;align-items:baseline;gap:14px;margin-bottom:24px;padding-bottom:16px;border-bottom:1px solid var(--border)}
 .fhead h2{font-family:'Playfair Display',serif;font-size:27px;font-weight:400;color:var(--white)}
 .fmeta{font-size:10px;color:var(--muted);letter-spacing:.12em}
 
-/* GRID */
 .pgrid{columns:4;column-gap:9px;animation:fadeIn .35s ease}
 .pgrid.c3{columns:3}.pgrid.c5{columns:5}
-@keyframes fadeIn{from{opacity:0}to{opacity:1}}
 .pcard{break-inside:avoid;margin-bottom:9px;position:relative;cursor:pointer;overflow:hidden;background:var(--surface)}
-.pcard img{width:100%;display:block;transition:transform .5s cubic-bezier(.25,.46,.45,.94);object-fit:cover}
+.pcard img{width:100%;display:block;transition:transform .5s cubic-bezier(.25,.46,.45,.94)}
 .pcard:hover img{transform:scale(1.05)}
 .pcard.sel-mode img{transform:none!important}
 .pcard.selected{outline:2px solid var(--accent);outline-offset:-2px}
@@ -129,8 +145,8 @@ header{display:flex;align-items:center;justify-content:space-between;padding:22p
 .pov{position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.75) 0%,transparent 52%);
   opacity:0;transition:opacity .25s;display:flex;align-items:flex-end;padding:10px}
 .pcard:hover .pov{opacity:1}
-.pov span{font-size:9px;letter-spacing:.08em;color:rgba(255,255,255,.78);
-  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.sel-mode .pov{opacity:0!important}
+.pov span{font-size:9px;letter-spacing:.08em;color:rgba(255,255,255,.78);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
 .prot{position:absolute;top:6px;right:6px;display:none;gap:4px;z-index:2}
 .pcard:hover .prot{display:flex}
 .sel-mode .prot{display:none!important}
@@ -141,16 +157,9 @@ header{display:flex;align-items:center;justify-content:space-between;padding:22p
 .rot-badge{position:absolute;top:6px;left:6px;background:rgba(201,168,76,.85);color:var(--bg);
   font-size:8px;letter-spacing:.1em;padding:2px 5px;display:none}
 .sel-mode .rot-badge{display:none!important}
-/* Bulk rotate bar */
-#bulk-bar{display:none;align-items:center;gap:10px;padding:10px 44px;
-  background:var(--accent-bg);border-bottom:1px solid var(--accent-dim);flex-wrap:wrap}
-#bulk-bar.on{display:flex}
-.bulk-label{font-size:10px;letter-spacing:.15em;color:var(--accent);flex:1}
-.bulk-btn{padding:6px 14px;background:transparent;border:1px solid var(--accent-dim);color:var(--accent);
-  font-family:'DM Mono',monospace;font-size:10px;letter-spacing:.15em;cursor:pointer;transition:all .2s}
-.bulk-btn:hover{background:var(--accent);color:var(--bg)}
-.bulk-btn.danger{border-color:var(--danger);color:var(--danger)}
-.bulk-btn.danger:hover{background:var(--danger);color:#fff}
+.dupe-badge{position:absolute;bottom:6px;right:6px;background:rgba(192,80,80,.85);color:#fff;
+  font-size:8px;letter-spacing:.1em;padding:2px 5px;pointer-events:none}
+
 .ph{width:100%;aspect-ratio:4/3;background:var(--surface);display:flex;flex-direction:column;
   align-items:center;justify-content:center;gap:7px;color:var(--muted);font-size:9px;
   letter-spacing:.1em;border:1px solid var(--border)}
@@ -168,7 +177,7 @@ header{display:flex;align-items:center;justify-content:space-between;padding:22p
 .empty .eico{font-size:36px;opacity:.2}
 .empty p{font-size:11px;letter-spacing:.15em}
 
-/* ── LIGHTBOX ── */
+/* Lightbox */
 #lb{display:none;position:fixed;inset:0;background:rgba(5,5,5,.97);z-index:500;align-items:center;justify-content:center}
 #lb.on{display:flex;animation:fadeIn .22s ease}
 .lb-x{position:fixed;top:20px;right:26px;background:transparent;border:1px solid var(--border);color:var(--dim);width:40px;height:40px;cursor:pointer;font-size:17px;display:flex;align-items:center;justify-content:center;transition:all .2s;z-index:501}
@@ -177,7 +186,7 @@ header{display:flex;align-items:center;justify-content:space-between;padding:22p
 .lb-nav:hover{border-color:var(--accent);color:var(--accent)}
 .lb-p{left:16px}.lb-n{right:16px}
 .lb-body{display:flex;flex-direction:column;align-items:center;gap:14px;max-width:90vw}
-#lb-img{max-width:88vw;max-height:78vh;object-fit:contain;display:block;transition:transform .25s ease}
+#lb-img{max-width:88vw;max-height:78vh;object-fit:contain;display:block;transition:transform .3s ease}
 .lb-fn{font-family:'Playfair Display',serif;font-size:17px;font-style:italic;color:var(--white);text-align:center}
 .lb-fp{font-size:9px;letter-spacing:.2em;color:var(--accent-dim);text-transform:uppercase}
 #lb-ctr{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);font-size:10px;letter-spacing:.3em;color:var(--muted)}
@@ -187,7 +196,7 @@ header{display:flex;align-items:center;justify-content:space-between;padding:22p
 .lb-rot-btn:hover{border-color:var(--accent);color:var(--accent)}
 .lb-rot-label{font-size:9px;color:var(--muted);letter-spacing:.2em}
 
-/* ── EXPORT DRAWER ── */
+/* Export Drawer */
 #drawer{position:fixed;top:0;right:0;bottom:0;width:420px;background:#0e0e0e;
   border-left:1px solid var(--border);z-index:600;transform:translateX(100%);
   transition:transform .35s cubic-bezier(.4,0,.2,1);overflow-y:auto;display:flex;flex-direction:column}
@@ -202,54 +211,35 @@ header{display:flex;align-items:center;justify-content:space-between;padding:22p
 .dr-section{margin-bottom:28px}
 .dr-section-title{font-size:9px;letter-spacing:.4em;color:var(--accent-dim);text-transform:uppercase;margin-bottom:14px;display:flex;align-items:center;gap:8px}
 .dr-section-title::after{content:'';flex:1;height:1px;background:var(--border)}
-
-/* RADIO OPTIONS */
 .opt{display:flex;align-items:flex-start;gap:12px;padding:12px 14px;border:1px solid var(--border);cursor:pointer;margin-bottom:6px;transition:all .2s;position:relative}
 .opt:hover{border-color:var(--dim);background:rgba(255,255,255,.02)}
 .opt.sel{border-color:var(--accent);background:var(--accent-bg)}
 .opt input[type=radio]{position:absolute;opacity:0;width:0;height:0}
 .opt-icon{font-size:22px;flex-shrink:0;margin-top:1px}
-.opt-text{}
 .opt-label{font-size:11px;color:var(--text);letter-spacing:.05em;margin-bottom:3px}
 .opt.sel .opt-label{color:var(--accent)}
 .opt-desc{font-size:9px;color:var(--muted);line-height:1.7;letter-spacing:.05em}
-.opt-badge{display:inline-block;font-size:8px;letter-spacing:.1em;padding:1px 6px;background:rgba(201,168,76,.15);color:var(--accent);border:1px solid var(--accent-dim);margin-left:6px;vertical-align:middle}
 .danger-opt{border-color:#4a2020!important}
 .danger-opt.sel{border-color:var(--danger)!important;background:var(--danger-bg)!important}
 .danger-opt.sel .opt-label{color:var(--danger)!important}
 .danger-box{padding:12px 14px;border:1px solid #4a2020;background:var(--danger-bg);margin-top:8px;display:none}
 .danger-box.on{display:block}
 .danger-box p{font-size:10px;color:#c07070;line-height:1.8;letter-spacing:.04em}
-
-/* APPLY TO */
 .apply-toggle{display:flex;gap:6px}
-.apply-btn{flex:1;padding:9px 8px;text-align:center;font-size:10px;letter-spacing:.15em;
-  text-transform:uppercase;border:1px solid var(--border);color:var(--dim);cursor:pointer;transition:all .2s;background:transparent}
+.apply-btn{flex:1;padding:9px 8px;text-align:center;font-size:10px;letter-spacing:.15em;text-transform:uppercase;border:1px solid var(--border);color:var(--dim);cursor:pointer;transition:all .2s;background:transparent}
 .apply-btn.on{border-color:var(--accent);color:var(--accent);background:var(--accent-bg)}
-
-/* PREVIEW BOX */
-.preview-box{background:var(--surface);border:1px solid var(--border);padding:16px;max-height:220px;overflow-y:auto;font-size:10px;line-height:2;color:var(--dim);letter-spacing:.04em;display:none}
-.preview-box.on{display:block}
-.preview-box .pv-folder{color:var(--accent)}
-.preview-box .pv-count{color:var(--muted)}
-.preview-loading{font-size:10px;color:var(--muted);letter-spacing:.1em;padding:12px;display:none;text-align:center}
-.preview-loading.on{display:block}
-
 .dr-footer{padding:20px 28px;border-top:1px solid var(--border);flex-shrink:0;display:flex;flex-direction:column;gap:8px}
 .dr-btn-primary{width:100%;padding:13px;background:var(--accent);color:var(--bg);border:none;
   font-family:'DM Mono',monospace;font-size:11px;letter-spacing:.22em;text-transform:uppercase;cursor:pointer;transition:opacity .2s}
 .dr-btn-primary:hover{opacity:.88}
-.dr-btn-primary:disabled{opacity:.35;cursor:not-allowed}
 .dr-btn-secondary{width:100%;padding:10px;background:transparent;color:var(--dim);border:1px solid var(--border);
   font-family:'DM Mono',monospace;font-size:10px;letter-spacing:.18em;text-transform:uppercase;cursor:pointer;transition:all .2s}
 .dr-btn-secondary:hover{border-color:var(--dim);color:var(--text)}
 
-/* ── PROGRESS MODAL ── */
-#prog-modal{display:none;position:fixed;inset:0;background:rgba(5,5,5,.96);z-index:700;
-  align-items:center;justify-content:center}
+/* Progress / Modal */
+#prog-modal{display:none;position:fixed;inset:0;background:rgba(5,5,5,.96);z-index:700;align-items:center;justify-content:center}
 #prog-modal.on{display:flex;animation:fadeIn .2s ease}
-.prog-card{background:#0e0e0e;border:1px solid var(--border);padding:48px 56px;
-  max-width:520px;width:90%;text-align:center}
+.prog-card{background:#0e0e0e;border:1px solid var(--border);padding:48px 56px;max-width:520px;width:90%;text-align:center}
 .prog-phase{font-size:9px;letter-spacing:.4em;color:var(--accent);text-transform:uppercase;margin-bottom:20px}
 .prog-title{font-family:'Playfair Display',serif;font-size:36px;color:var(--white);margin-bottom:6px}
 .prog-sub{font-size:10px;color:var(--muted);letter-spacing:.08em;margin-bottom:32px;min-height:18px;word-break:break-all;max-width:360px;margin-left:auto;margin-right:auto;line-height:1.8}
@@ -257,13 +247,14 @@ header{display:flex;align-items:center;justify-content:space-between;padding:22p
 .prog-bar-fill{height:100%;background:var(--accent);transition:width .3s ease;width:0%}
 .prog-fraction{font-size:10px;color:var(--muted);letter-spacing:.1em}
 
-/* DONE CARD */
-.done-icon{font-size:52px;margin-bottom:16px}
-.done-title{font-family:'Playfair Display',serif;font-size:32px;color:var(--white);margin-bottom:8px}
-.done-sub{font-size:11px;color:var(--dim);letter-spacing:.08em;line-height:1.9;margin-bottom:24px}
-.done-errors{background:var(--surface);border:1px solid var(--border);padding:12px 16px;max-height:120px;overflow-y:auto;text-align:left;margin-bottom:20px;font-size:10px;color:#c07070;line-height:1.9;display:none}
-.done-ok-btn{padding:12px 36px;background:var(--accent);color:var(--bg);border:none;
-  font-family:'DM Mono',monospace;font-size:11px;letter-spacing:.22em;text-transform:uppercase;cursor:pointer}
+/* Dupe modal list */
+.modal-list{background:var(--surface);border:1px solid var(--border);padding:14px 16px;max-height:220px;overflow-y:auto;text-align:left;font-size:10px;line-height:2;margin-bottom:20px}
+.dup-row{display:flex;justify-content:space-between;align-items:center;padding:4px 0;border-bottom:1px solid var(--border)}
+.dup-row:last-child{border:none}
+.dup-name{color:var(--text);flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.dup-path{color:var(--muted);font-size:9px;margin-right:8px}
+.dup-del{color:var(--danger);cursor:pointer;flex-shrink:0;padding:2px 8px;border:1px solid var(--danger);font-size:9px;background:transparent;font-family:'DM Mono',monospace}
+.dup-del:hover{background:var(--danger);color:#fff}
 
 @media(max-width:820px){
   header{padding:16px 20px}
@@ -271,7 +262,6 @@ header{display:flex;align-items:center;justify-content:space-between;padding:22p
   .content{padding:18px}
   .pgrid{columns:2}
   .toolbar{padding:12px 20px}
-  .stats{display:none!important}
   #drawer{width:100%}
 }
 </style>
@@ -281,7 +271,7 @@ header{display:flex;align-items:center;justify-content:space-between;padding:22p
 <header>
   <div>
     <div class="logo-name">LUMINARY</div>
-    <div class="logo-sub">Personal Photo Archive</div>
+    <div class="logo-sub">Local · Photo Archive</div>
   </div>
   <div class="hright">
     <div class="stats" id="stats">
@@ -290,25 +280,23 @@ header{display:flex;align-items:center;justify-content:space-between;padding:22p
       <div>SIZE <span id="s-s">—</span></div>
     </div>
     <button class="hbtn" id="btn-change" onclick="resetApp()">⟳ Change</button>
-    <button class="hbtn accent" id="btn-org" onclick="openDrawer()" style="display:none">📤 Organize & Export</button>
+    <button class="hbtn accent" id="btn-org" onclick="openDrawer()" style="display:none">📤 Organize</button>
   </div>
 </header>
 
-<!-- LANDING -->
 <div id="landing" style="display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:calc(100vh - 69px);text-align:center;padding:60px">
   <div class="eyebrow">Your memories, beautifully organized</div>
   <h1 class="hero-h">Your <em>Photos</em>,<br>Rediscovered.</h1>
-  <p class="hero-p">Select a folder or drag it straight onto this page.<br>Scan, browse, then organize by date or place.</p>
+  <p class="hero-p">Select a folder or drag it straight onto this page.<br>Scan, browse, rotate, find duplicates, then organize.</p>
   <button class="cta" onclick="openDrive()">
-    <span>💾</span><span>Select Drive or Folder</span>
+    <span>💾</span><span>Select Local Folder</span>
   </button>
   <div id="drop-zone">⬇ or drag &amp; drop a folder here</div>
   <p class="note">100% private — everything runs in your browser, nothing is uploaded.</p>
   <div class="warnbox" id="warnbox">⚠ Requires Chrome or Edge 86+. Safari is not supported.</div>
 </div>
 
-<!-- SCANNING -->
-<div id="scanning">
+<div id="scanning" style="display:none">
   <div class="sc-label">Scanning Drive</div>
   <div id="sc-count">0</div>
   <div class="prog-track"><div class="prog-fill"></div></div>
@@ -316,8 +304,7 @@ header{display:flex;align-items:center;justify-content:space-between;padding:22p
   <div id="sc-path">Starting scan…</div>
 </div>
 
-<!-- LIBRARY -->
-<div id="library">
+<div id="library" style="display:none">
   <div class="toolbar">
     <div class="swrap">
       <span style="color:var(--muted);font-size:13px">🔍</span>
@@ -334,24 +321,38 @@ header{display:flex;align-items:center;justify-content:space-between;padding:22p
         <button class="vbtn on" id="vg" onclick="setView('grid')" title="Grid">⊞</button>
         <button class="vbtn" id="vl" onclick="setView('list')" title="List">≡</button>
       </div>
+      <button class="org-btn sec" onclick="runDupeCheck()">🔍 Duplicates</button>
+      <button class="org-btn sec" id="sel-toggle-btn" onclick="toggleSelMode()">☑ Select</button>
       <button class="org-btn" onclick="openDrawer()">📤 Organize</button>
-      <button class="org-btn" id="sel-toggle-btn" onclick="toggleSelMode()" style="background:transparent;border:1px solid var(--border);color:var(--dim);">☑ Select</button>
     </div>
   </div>
+
   <!-- BULK ROTATE BAR -->
   <div id="bulk-bar">
     <span class="bulk-label" id="bulk-label">0 selected</span>
     <button class="bulk-btn" onclick="selectAll()">Select All</button>
-    <button class="bulk-btn" onclick="bulkRotate(-90)">↺ Rotate CCW</button>
-    <button class="bulk-btn" onclick="bulkRotate(90)">↻ Rotate CW</button>
+    <button class="bulk-btn" onclick="bulkRotate(-90)">↺ CCW</button>
+    <button class="bulk-btn" onclick="bulkRotate(90)">↻ CW</button>
     <button class="bulk-btn" onclick="bulkAutoRotate()">⚡ Auto-rotate</button>
     <button class="bulk-btn" onclick="bulkClearRot()">✕ Clear rotation</button>
     <button class="bulk-btn danger" onclick="toggleSelMode()">Done</button>
   </div>
+
+  <!-- DUPE BAR -->
+  <div id="dupe-bar">
+    <span class="dupe-label" id="dupe-label">0 duplicates found</span>
+    <button class="dupe-btn" onclick="showDupeModal()">👁 Review</button>
+    <button class="dupe-btn danger" onclick="deleteAllDupes()">🗑 Delete All Duplicates</button>
+    <button class="dupe-btn" style="border-color:var(--border);color:var(--dim)" onclick="clearDupes()">✕ Dismiss</button>
+  </div>
+
   <div class="layout">
     <div class="sidebar"><div class="sb-head">Folders</div><div id="flist"></div></div>
     <div class="content">
-      <div class="fhead"><h2 id="ftitle">All Photos</h2><span class="fmeta" id="fmeta"></span></div>
+      <div class="fhead">
+        <h2 id="ftitle">All Photos</h2>
+        <span class="fmeta" id="fmeta"></span>
+      </div>
       <div class="pgrid" id="pgrid"></div>
       <div class="plist" id="plist"></div>
     </div>
@@ -365,14 +366,14 @@ header{display:flex;align-items:center;justify-content:space-between;padding:22p
   <button class="lb-nav lb-n" onclick="navLb(1)">›</button>
   <div class="lb-body">
     <img id="lb-img" src="" alt="">
-    <div class="lb-rot-wrap">
-      <button class="lb-rot-btn" onclick="rotateLb(-90)" title="Rotate left">↺ CCW</button>
-      <span class="lb-rot-label" id="lb-rot-label">0°</span>
-      <button class="lb-rot-btn" onclick="rotateLb(90)" title="Rotate right">↻ CW</button>
-      <button class="lb-rot-btn" onclick="autoRotateLb()" title="Auto-rotate from EXIF" style="margin-left:8px">⚡ Auto</button>
-    </div>
     <div class="lb-fn" id="lb-fn"></div>
     <div class="lb-fp" id="lb-fp"></div>
+    <div class="lb-rot-wrap">
+      <button class="lb-rot-btn" onclick="rotateLb(-90)">↺ CCW</button>
+      <span class="lb-rot-label" id="lb-rot-label">0°</span>
+      <button class="lb-rot-btn" onclick="rotateLb(90)">↻ CW</button>
+      <button class="lb-rot-btn" onclick="autoRotateLb()">⚡ Auto</button>
+    </div>
   </div>
   <div id="lb-ctr"></div>
 </div>
@@ -387,76 +388,15 @@ header{display:flex;align-items:center;justify-content:space-between;padding:22p
     <button class="dr-close" onclick="closeDrawer()">✕</button>
   </div>
   <div class="dr-body">
-
-    <!-- ORGANIZE BY -->
     <div class="dr-section">
       <div class="dr-section-title">Organize by</div>
-
-      <div class="opt sel" onclick="selectMode(this,'date-ymd')">
-        <input type="radio" name="mode" value="date-ymd" checked>
-        <div class="opt-icon">📅</div>
-        <div class="opt-text">
-          <div class="opt-label">Year / Month / Day</div>
-          <div class="opt-desc">2024 → 2024-06 Jun → 2024-06-15<br>Most precise. Best for large collections.</div>
-        </div>
-      </div>
-
-      <div class="opt" onclick="selectMode(this,'date-ym')">
-        <input type="radio" name="mode" value="date-ym">
-        <div class="opt-icon">🗓</div>
-        <div class="opt-text">
-          <div class="opt-label">Year / Month</div>
-          <div class="opt-desc">2024 → 2024-06 Jun<br>Clean and simple, great for most people.</div>
-        </div>
-      </div>
-
-      <div class="opt" onclick="selectMode(this,'date-y')">
-        <input type="radio" name="mode" value="date-y">
-        <div class="opt-icon">📆</div>
-        <div class="opt-text">
-          <div class="opt-label">Year only</div>
-          <div class="opt-desc">2024, 2023, 2022…<br>Fewest folders. Quick overview by year.</div>
-        </div>
-      </div>
-
-      <div class="opt" onclick="selectMode(this,'place')">
-        <input type="radio" name="mode" value="place">
-        <div class="opt-icon">📍</div>
-        <div class="opt-text">
-          <div class="opt-label">Place <span class="opt-badge">GPS required</span></div>
-          <div class="opt-desc">Malaysia → Kuala Lumpur<br>Needs internet to look up locations. Photos without GPS go to "No Location".</div>
-        </div>
-      </div>
-
-      <div class="opt" onclick="selectMode(this,'place-date')">
-        <input type="radio" name="mode" value="place-date">
-        <div class="opt-icon">🌏</div>
-        <div class="opt-text">
-          <div class="opt-label">Place + Year <span class="opt-badge">GPS required</span></div>
-          <div class="opt-desc">Malaysia → Kuala Lumpur → 2024<br>Best of both worlds.</div>
-        </div>
-      </div>
-
-      <div class="opt" onclick="selectMode(this,'by-type')">
-        <input type="radio" name="mode" value="by-type">
-        <div class="opt-icon">🗂</div>
-        <div class="opt-text">
-          <div class="opt-label">Photos &amp; Videos (separate folders)</div>
-          <div class="opt-desc">Photos/ and Videos/ — no date or location subfolders.</div>
-        </div>
-      </div>
-
-      <div class="opt" onclick="selectMode(this,'flat')">
-        <input type="radio" name="mode" value="flat">
-        <div class="opt-icon">📋</div>
-        <div class="opt-text">
-          <div class="opt-label">No folders — flat copy</div>
-          <div class="opt-desc">All files copied into one single destination folder.</div>
-        </div>
-      </div>
+      <div class="opt sel" onclick="selectMode(this,'date-ymd')"><input type="radio" name="mode" value="date-ymd" checked><div class="opt-icon">📅</div><div><div class="opt-label">Year / Month / Day</div><div class="opt-desc">2024 → 2024-06 Jun → 2024-06-15</div></div></div>
+      <div class="opt" onclick="selectMode(this,'date-ym')"><input type="radio" name="mode" value="date-ym"><div class="opt-icon">🗓</div><div><div class="opt-label">Year / Month</div><div class="opt-desc">2024 → 2024-06 Jun</div></div></div>
+      <div class="opt" onclick="selectMode(this,'date-y')"><input type="radio" name="mode" value="date-y"><div class="opt-icon">📆</div><div><div class="opt-label">Year only</div><div class="opt-desc">2024, 2023, 2022…</div></div></div>
+      <div class="opt" onclick="selectMode(this,'by-type')"><input type="radio" name="mode" value="by-type"><div class="opt-icon">🗂</div><div><div class="opt-label">Photos &amp; Videos</div><div class="opt-desc">Separate Photos/ and Videos/ folders</div></div></div>
+      <div class="opt" onclick="selectMode(this,'flat')"><input type="radio" name="mode" value="flat"><div class="opt-icon">📋</div><div><div class="opt-label">No folders — flat copy</div><div class="opt-desc">All files in one destination folder</div></div></div>
     </div>
 
-    <!-- APPLY TO -->
     <div class="dr-section">
       <div class="dr-section-title">Apply to</div>
       <div class="apply-toggle">
@@ -465,17 +405,6 @@ header{display:flex;align-items:center;justify-content:space-between;padding:22p
       </div>
     </div>
 
-    <!-- FILE TYPE -->
-    <div class="dr-section">
-      <div class="dr-section-title">File types</div>
-      <div class="apply-toggle">
-        <div class="apply-btn on" id="ft-all" onclick="selectFileType('all')">All</div>
-        <div class="apply-btn" id="ft-photos" onclick="selectFileType('photos')">Photos only</div>
-        <div class="apply-btn" id="ft-videos" onclick="selectFileType('videos')">Videos only</div>
-      </div>
-    </div>
-
-    <!-- ROTATION -->
     <div class="dr-section">
       <div class="dr-section-title">Rotation on export</div>
       <div class="apply-toggle">
@@ -485,53 +414,21 @@ header{display:flex;align-items:center;justify-content:space-between;padding:22p
       </div>
     </div>
 
-    <!-- ACTION -->
     <div class="dr-section">
       <div class="dr-section-title">Action</div>
-
-      <div class="opt sel" id="act-export" onclick="selectAction(this,'export')">
-        <input type="radio" name="action" value="export" checked>
-        <div class="opt-icon">📂</div>
-        <div class="opt-text">
-          <div class="opt-label">Export copy to new folder</div>
-          <div class="opt-desc">Original files stay untouched. You choose where to save. Safe and recommended.</div>
-        </div>
-      </div>
-
-      <div class="opt danger-opt" id="act-move" onclick="selectAction(this,'move')">
-        <input type="radio" name="action" value="move">
-        <div class="opt-icon">⚡</div>
-        <div class="opt-text">
-          <div class="opt-label">Reorganize this drive directly</div>
-          <div class="opt-desc">Moves files into new folder structure and removes originals. Faster but cannot be undone.</div>
-        </div>
-      </div>
-      <div class="danger-box" id="danger-box">
-        <p>⚠ This will MOVE files on your drive and DELETE the originals from their current location. This cannot be undone. Make sure you have a backup before continuing.</p>
-      </div>
-    </div>
-
-    <!-- PREVIEW -->
-    <div class="dr-section">
-      <div class="dr-section-title">Preview</div>
-      <div class="preview-loading" id="preview-loading">⏳ Analyzing photos…</div>
-      <div class="preview-box" id="preview-box"></div>
-      <div style="margin-top:8px;font-size:9px;color:var(--muted);letter-spacing:.08em" id="preview-summary"></div>
+      <div class="opt sel" id="act-export" onclick="selectAction(this,'export')"><input type="radio" name="action" value="export" checked><div class="opt-icon">📂</div><div><div class="opt-label">Export copy to new folder</div><div class="opt-desc">Originals stay untouched. Safe.</div></div></div>
+      <div class="opt danger-opt" id="act-move" onclick="selectAction(this,'move')"><input type="radio" name="action" value="move"><div class="opt-icon">⚡</div><div><div class="opt-label">Reorganize drive directly</div><div class="opt-desc">Moves files, deletes originals. Cannot undo.</div></div></div>
+      <div class="danger-box" id="danger-box"><p>⚠ This MOVES files and DELETES originals. Make sure you have a backup.</p></div>
     </div>
   </div>
-
   <div class="dr-footer" id="dr-footer-main">
-    <button class="dr-btn-primary" id="dr-go-btn" onclick="startExport()">
-      Preview & Choose Destination →
-    </button>
+    <button class="dr-btn-primary" id="dr-go-btn" onclick="startExport()">Choose Destination & Continue →</button>
     <button class="dr-btn-secondary" onclick="closeDrawer()">Cancel</button>
   </div>
   <div id="dr-footer-dest" style="padding:0 28px 20px;display:none;flex-direction:column;gap:8px">
-    <div style="font-size:9px;letter-spacing:.3em;color:var(--accent-dim);text-transform:uppercase;margin-bottom:4px">📂 Destination Folder</div>
+    <div style="font-size:9px;letter-spacing:.3em;color:var(--accent-dim);text-transform:uppercase;margin-bottom:4px">📂 Destination</div>
     <div id="dest-name" style="font-size:11px;color:var(--text);background:var(--surface);border:1px solid var(--border);padding:8px 12px;word-break:break-all;min-height:34px;display:flex;align-items:center"></div>
-    <button class="dr-btn-primary" id="dr-confirm-btn" onclick="confirmExport()">
-      ✔ Start Organizing →
-    </button>
+    <button class="dr-btn-primary" onclick="confirmExport()">✔ Start Organizing →</button>
     <button class="dr-btn-secondary" onclick="cancelDestPick()">← Change Options</button>
   </div>
 </div>
@@ -549,115 +446,135 @@ const IMG  = new Set(['jpg','jpeg','png','gif','webp','bmp','tiff','tif','avif',
                       'dng','cr2','cr3','nef','arw','orf','rw2','raw','raf','pef','srw','3fr','rwl']);
 const VID  = new Set(['mov','mp4','m4v','avi','mkv','3gp','mts','m2ts','wmv']);
 const HEIC = new Set(['heic','heif']);
-const getExt = n => n.split('.').pop().toLowerCase();
-const isImg  = n => IMG.has(getExt(n));
-const isVid  = n => VID.has(getExt(n));
-const isHeic = n => HEIC.has(getExt(n));
-const isMedia= n => isImg(n)||isVid(n)||isHeic(n);
-const fmtSz  = b => b<1024?b+'B':b<1048576?(b/1024).toFixed(1)+'KB':b<1073741824?(b/1048576).toFixed(1)+'MB':(b/1073741824).toFixed(2)+'GB';
-const esc    = s => String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;');
-const sleep  = ms => new Promise(r=>setTimeout(r,ms));
+const MONTH_NAMES = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+
+const getExt  = n => n.split('.').pop().toLowerCase();
+const isImg   = n => IMG.has(getExt(n));
+const isVid   = n => VID.has(getExt(n));
+const isHeic  = n => HEIC.has(getExt(n));
+const isMedia = n => isImg(n) || isVid(n) || isHeic(n);
+const fmtSz   = b => b<1024?b+'B':b<1048576?(b/1024).toFixed(1)+'KB':b<1073741824?(b/1048576).toFixed(1)+'MB':(b/1073741824).toFixed(2)+'GB';
+const esc     = s => String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;');
+const sleep   = ms => new Promise(r=>setTimeout(r,ms));
 const sanitize = s => s.replace(/[<>:"/\\|?*\x00-\x1f]/g,'_').trim().slice(0,100)||'_';
 
 let allFolders={}, curFolder=null, curFiles=[], lbFiles=[], lbIdx=0;
 let scanCount=0, folderCount=0, lastUIUpdate=0;
 let rootDirHandle=null;
-let exportMode='date-ymd', applyTo='all', exportAction='export', fileType='all', exportRot='none';
-const rotations=new Map(); // file.name+file.path -> degrees (0,90,180,270)
-const geoCache={};
+let exportMode='date-ymd', applyTo='all', exportAction='export', exportRot='none';
+const geoCache  = {};
 
-const MONTH_NAMES=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+// Track duplicate keys so we can highlight them
+let dupeKeys = new Set();      // rotKey of duplicate files
+let dupeResults = [];          // [{original, duplicate}]
+
+const rotKey = f => f.path + '//' + f.name;
+
+// ── Rotation storage — persisted in localStorage so reload keeps rotations ──
+const LS_ROT_KEY = 'luminary_rotations';
+function _loadRotations() {
+  try { return JSON.parse(localStorage.getItem(LS_ROT_KEY) || '{}'); } catch(e) { return {}; }
+}
+function _saveRotations(obj) {
+  try { localStorage.setItem(LS_ROT_KEY, JSON.stringify(obj)); } catch(e) {}
+}
+// In-memory mirror of localStorage (for fast reads)
+let _rotStore = _loadRotations();
+
+const getRot = f => _rotStore[rotKey(f)] || 0;
+
+function setRot(f, deg) {
+  const k = rotKey(f);
+  const norm = ((deg % 360) + 360) % 360;
+  if (norm === 0) { delete _rotStore[k]; } else { _rotStore[k] = norm; }
+  _saveRotations(_rotStore);
+}
+
+// Clear persisted rotations when user picks a new root folder
+function clearRotations() {
+  _rotStore = {};
+  _saveRotations(_rotStore);
+}
+
+function applyImgRot(img, deg) {
+  img.style.transform = deg ? `rotate(${deg}deg)` : '';
+  img.style.width     = (deg===90||deg===270) ? 'auto'  : '100%';
+  img.style.height    = (deg===90||deg===270) ? '100%'  : 'auto';
+  img.style.maxWidth  = (deg===90||deg===270) ? '100%'  : '';
+  img.style.maxHeight = (deg===90||deg===270) ? '100%'  : '';
+}
 
 // ═══════════════════════════════════════════════════════
-// OPEN DRIVE
+// OPEN / SCAN
 // ═══════════════════════════════════════════════════════
-async function openDrive(){
-  if(!('showDirectoryPicker' in window)){
-    document.getElementById('warnbox').style.display='block'; return;
+async function openDrive() {
+  if (!('showDirectoryPicker' in window)) {
+    document.getElementById('warnbox').style.display = 'block'; return;
   }
   let dh;
-  try{ dh=await window.showDirectoryPicker({mode:'readwrite'}); }
-  catch(e){ return; }
+  try { dh = await window.showDirectoryPicker({mode:'readwrite'}); }
+  catch(e) { return; }
   startScan(dh);
 }
 
-async function startScan(dh){
-  rootDirHandle=dh;
-  allFolders={}; curFiles=[]; scanCount=0; folderCount=0; lastUIUpdate=0;
-  _scanSemaphore=0; _scanQueue.length=0;
-  show('scanning');
-
-  await scanDir(dh, dh.name);
-
-  document.getElementById('sc-count').textContent  = scanCount.toLocaleString();
-  document.getElementById('sc-folders').textContent= folderCount+' folder'+(folderCount!==1?'s':'')+' found';
-  document.getElementById('sc-path').textContent   = '✓ Scan complete';
-  await sleep(350);
-  buildLibrary();
-}
-
-// ── DRAG & DROP ──
+// ── Drag & drop ──
 ;(function(){
-  const dz=document.getElementById('drop-zone');
-  const landing=document.getElementById('landing');
+  const dz = document.getElementById('drop-zone');
+  const landing = document.getElementById('landing');
   function over(e){ e.preventDefault(); dz.classList.add('drag-over'); }
-  function out(e){ dz.classList.remove('drag-over'); }
+  function out(){ dz.classList.remove('drag-over'); }
   async function drop(e){
     e.preventDefault(); dz.classList.remove('drag-over');
-    const items=[...e.dataTransfer.items];
-    for(const item of items){
+    for(const item of [...e.dataTransfer.items]){
       if(item.kind==='file'){
         try{
-          const entry=await item.getAsFileSystemHandle();
+          const entry = await item.getAsFileSystemHandle();
           if(entry&&entry.kind==='directory'){
-            // request readwrite by re-querying — drag gives readonly, try readwrite
-            try{
-              await entry.requestPermission({mode:'readwrite'});
-            }catch(err){}
-            startScan(entry);
-            return;
+            try{ await entry.requestPermission({mode:'readwrite'}); }catch(err){}
+            startScan(entry); return;
           }
         }catch(err){}
       }
     }
-    alert('Please drop a folder, not individual files.');
+    alert('Please drop a folder.');
   }
-  landing.addEventListener('dragover', over);
-  landing.addEventListener('dragleave', out);
-  landing.addEventListener('drop', drop);
-  dz.addEventListener('dragover', over);
-  dz.addEventListener('dragleave', out);
-  dz.addEventListener('drop', drop);
+  landing.addEventListener('dragover',over); landing.addEventListener('dragleave',out); landing.addEventListener('drop',drop);
+  dz.addEventListener('dragover',over); dz.addEventListener('dragleave',out); dz.addEventListener('drop',drop);
 })();
 
-// ═══════════════════════════════════════════════════════
-// SCAN (stores handle for in-place moves)
-// ═══════════════════════════════════════════════════════
-// Directories inside .photoslibrary to skip (non-media)
-const SKIP_DIRS = new Set([
-  'Thumbnails','thumbnails','Caches','caches','private','resources',
-  'Scopes','scopes','Plugins','plugins','Journals','journals',
-  'database','Database','Syndication','syndication'
-]);
-
-// Parallel scan with concurrency cap
+const SKIP_DIRS = new Set(['Thumbnails','thumbnails','Caches','caches','private','resources',
+  'Scopes','scopes','Plugins','plugins','Journals','journals','database','Database',
+  'Syndication','syndication']);
 const SCAN_CONCURRENCY = 16;
 let _scanSemaphore = 0;
 const _scanQueue = [];
-function _scanAcquire(){ return new Promise(r=>{ if(_scanSemaphore<SCAN_CONCURRENCY){_scanSemaphore++;r();}else{_scanQueue.push(r);} }); }
-function _scanRelease(){ const next=_scanQueue.shift(); if(next){next();}else{_scanSemaphore--;} }
+const _scanAcquire = () => new Promise(r=>{if(_scanSemaphore<SCAN_CONCURRENCY){_scanSemaphore++;r();}else{_scanQueue.push(r);}});
+const _scanRelease = () => { const n=_scanQueue.shift(); if(n){n();}else{_scanSemaphore--;} };
 
-async function scanDir(handle, path){
-  // Collect all entries first (fast, single pass)
-  const entries=[];
-  try{ for await(const e of handle.entries()) entries.push(e); }catch(e){ return; }
+async function startScan(dh) {
+  // Clear saved rotations only when user picks a different root folder
+  const prevRoot = localStorage.getItem('luminary_root_name') || '';
+  if (prevRoot && prevRoot !== dh.name) clearRotations();
+  localStorage.setItem('luminary_root_name', dh.name);
 
-  const files=[];
-  const subdirJobs=[];
+  rootDirHandle=dh; allFolders={}; curFiles=[]; scanCount=0; folderCount=0; lastUIUpdate=0;
+  _scanSemaphore=0; _scanQueue.length=0; dupeResults=[]; dupeKeys.clear();
+  show('scanning');
+  await scanDir(dh, dh.name);
+  document.getElementById('sc-count').textContent   = scanCount.toLocaleString();
+  document.getElementById('sc-folders').textContent = folderCount+' folder'+(folderCount!==1?'s':'')+' found';
+  document.getElementById('sc-path').textContent    = '✓ Scan complete';
+  await sleep(350);
+  buildLibrary();
+}
+
+async function scanDir(handle, path) {
+  const entries = [];
+  try { for await(const e of handle.entries()) entries.push(e); } catch(e){ return; }
+
+  const files = [];
   const isPhotosPkg = path.includes('.photoslibrary');
-
-  // Separate files and dirs
-  const fileEntries=[], dirEntries=[];
+  const fileEntries = [], dirEntries = [];
   for(const [name,h] of entries){
     if(name.startsWith('.')) continue;
     if(h.kind==='file') fileEntries.push([name,h]);
@@ -667,17 +584,15 @@ async function scanDir(handle, path){
     }
   }
 
-  // Process files in parallel (batched)
   await Promise.all(fileEntries.map(async([name,h])=>{
     if(!isMedia(name)) return;
     try{
       await _scanAcquire();
-      const f=await h.getFile();
+      const f = await h.getFile();
       _scanRelease();
-      const entry={name, size:f.size||0, file:f, handle:h, path, isVid:isVid(name), isHeic:isHeic(name)};
-      files.push(entry);
+      files.push({name, size:f.size||0, file:f, handle:h, path, isVid:isVid(name), isHeic:isHeic(name)});
       scanCount++;
-      const now=Date.now();
+      const now = Date.now();
       if(now-lastUIUpdate>120){
         lastUIUpdate=now;
         document.getElementById('sc-count').textContent   = scanCount.toLocaleString();
@@ -688,7 +603,6 @@ async function scanDir(handle, path){
     }catch(e){ _scanRelease(); }
   }));
 
-  // Recurse into subdirs in parallel
   await Promise.all(dirEntries.map(([name,h])=>scanDir(h, path+'/'+name)));
 
   if(files.length>0){
@@ -708,29 +622,25 @@ async function scanDir(handle, path){
 // ═══════════════════════════════════════════════════════
 // LIBRARY
 // ═══════════════════════════════════════════════════════
-function buildLibrary(){
-  const keys=Object.keys(allFolders).sort();
-  if(!keys.length){
-    alert('No photos/videos found. Check the drive has image files (JPG, PNG, etc.)');
-    show('landing'); return;
-  }
+function buildLibrary() {
+  const keys = Object.keys(allFolders).sort();
+  if(!keys.length){ alert('No photos/videos found.'); show('landing'); return; }
   show('library');
-  const totalPh=keys.reduce((s,k)=>s+allFolders[k].files.length,0);
-  const totalBy=keys.reduce((s,k)=>s+allFolders[k].files.reduce((a,f)=>a+f.size,0),0);
-  document.getElementById('s-f').textContent=keys.length;
-  document.getElementById('s-p').textContent=totalPh.toLocaleString();
-  document.getElementById('s-s').textContent=fmtSz(totalBy);
-  document.getElementById('stats').style.display='flex';
-  document.getElementById('btn-change').style.display='inline-flex';
-  document.getElementById('btn-org').style.display='inline-flex';
+  const totalPh = keys.reduce((s,k)=>s+allFolders[k].files.length,0);
+  const totalBy = keys.reduce((s,k)=>s+allFolders[k].files.reduce((a,f)=>a+f.size,0),0);
+  document.getElementById('s-f').textContent = keys.length;
+  document.getElementById('s-p').textContent = totalPh.toLocaleString();
+  document.getElementById('s-s').textContent = fmtSz(totalBy);
+  document.getElementById('stats').style.display = 'flex';
+  document.getElementById('btn-change').style.display = 'inline-flex';
+  document.getElementById('btn-org').style.display   = 'inline-flex';
+  document.getElementById('apply-all-count').textContent = totalPh.toLocaleString();
 
-  const fl=document.getElementById('flist');
-  fl.innerHTML='';
+  const fl = document.getElementById('flist');
+  fl.innerHTML = '';
   fl.appendChild(mkFI('__all__','📸  All Photos',totalPh,true));
   keys.forEach(k=>fl.appendChild(mkFI(k,'📁  '+(allFolders[k].displayPath||allFolders[k].name),allFolders[k].files.length,false)));
   showFolder('__all__');
-  // update drawer counts
-  document.getElementById('apply-all-count').textContent=totalPh.toLocaleString();
 }
 
 function mkFI(key,label,count,active){
@@ -746,18 +656,12 @@ function showFolder(key){
   document.querySelectorAll('.fi').forEach(e=>e.classList.remove('on'));
   const allKeys=['__all__',...Object.keys(allFolders).sort()];
   const items=document.querySelectorAll('.fi');
-  const i=allKeys.indexOf(key);
-  if(items[i]) items[i].classList.add('on');
+  const idx=allKeys.indexOf(key);
+  if(items[idx]) items[idx].classList.add('on');
   let files;
-  if(key==='__all__'){
-    files=Object.keys(allFolders).sort().flatMap(k=>allFolders[k].files);
-    document.getElementById('ftitle').textContent='All Photos';
-  } else {
-    files=allFolders[key]?.files||[];
-    document.getElementById('ftitle').textContent=allFolders[key]?.name||key;
-  }
+  if(key==='__all__'){ files=Object.keys(allFolders).sort().flatMap(k=>allFolders[k].files); document.getElementById('ftitle').textContent='All Photos'; }
+  else { files=allFolders[key]?.files||[]; document.getElementById('ftitle').textContent=allFolders[key]?.name||key; }
   curFiles=[...files];
-  // update drawer folder count
   document.getElementById('apply-folder-count').textContent=curFiles.length.toLocaleString();
   doSort();
   const by=curFiles.reduce((s,f)=>s+f.size,0);
@@ -781,105 +685,33 @@ function doSort(){
   doFilter();
 }
 
-const rotKey = f => f.path+'//'+f.name;
-const getRot  = f => rotations.get(rotKey(f))||0;
-function setRot(f, deg){
-  const k=rotKey(f);
-  const norm=((deg%360)+360)%360;
-  if(norm===0) rotations.delete(k); else rotations.set(k,norm);
-}
-function applyImgRot(img, deg){
-  img.style.transform = deg ? `rotate(${deg}deg)` : '';
-  img.style.width = (deg===90||deg===270) ? 'auto' : '100%';
-  img.style.height = (deg===90||deg===270) ? '100%' : 'auto';
-  img.style.maxWidth = (deg===90||deg===270) ? '100%' : '';
-  img.style.maxHeight = (deg===90||deg===270) ? '100%' : '';
-}
-
-// ── SELECTION MODE ──
+// ═══════════════════════════════════════════════════════
+// RENDER GRID — rotation state preserved without re-export
+// ═══════════════════════════════════════════════════════
+let _imgObserver=null;
+const _blobCache=new Map();
 let selMode=false;
-const selected=new Set(); // rotKeys of selected files
-let _renderedFiles=[]; // track last rendered for bulk ops
-
-function toggleSelMode(){
-  selMode=!selMode;
-  selected.clear();
-  const btn=document.getElementById('sel-toggle-btn');
-  btn.style.borderColor=selMode?'var(--accent)':'var(--border)';
-  btn.style.color=selMode?'var(--accent)':'var(--dim)';
-  document.getElementById('bulk-bar').classList.toggle('on',selMode);
-  updateBulkLabel();
-  doFilter();
-}
-
-function updateBulkLabel(){
-  document.getElementById('bulk-label').textContent=
-    selected.size+' selected';
-}
-
-function selectAll(){
-  _renderedFiles.forEach(f=>{ if(!f.isVid) selected.add(rotKey(f)); });
-  updateBulkLabel();
-  document.querySelectorAll('.pcard').forEach(c=>c.classList.add('selected'));
-  document.querySelectorAll('.pchk').forEach(c=>c.textContent='✓');
-}
-
-function bulkRotate(delta){
-  if(!selected.size) return;
-  _renderedFiles.forEach(f=>{
-    if(!selected.has(rotKey(f))) return;
-    setRot(f, getRot(f)+delta);
-  });
-  doFilter();
-}
-
-async function bulkAutoRotate(){
-  if(!selected.size) return;
-  const targets=_renderedFiles.filter(f=>selected.has(rotKey(f))&&!f.isVid);
-  for(const f of targets){
-    const exif=await parseExif(f);
-    const deg=exifOrientToDeg(exif.orientation||1);
-    setRot(f,deg);
-  }
-  doFilter();
-}
-
-function bulkClearRot(){
-  _renderedFiles.forEach(f=>{
-    if(selected.has(rotKey(f))) rotations.delete(rotKey(f));
-  });
-  doFilter();
-}
-
-// ── LAZY RENDER with IntersectionObserver ──
-let _imgObserver = null;
-const _blobCache = new Map();
+const selected=new Set();
+let _renderedFiles=[];
 
 function getBlobUrl(f){
   const k=rotKey(f);
-  if(!_blobCache.has(k)) _blobCache.set(k, URL.createObjectURL(f.file));
+  if(!_blobCache.has(k)) _blobCache.set(k,URL.createObjectURL(f.file));
   return _blobCache.get(k);
 }
 
 function render(files){
   _renderedFiles=files;
-
-  // Cleanup old observer and blob URLs
-  if(_imgObserver){ _imgObserver.disconnect(); _imgObserver=null; }
+  if(_imgObserver){_imgObserver.disconnect();_imgObserver=null;}
   _blobCache.forEach(url=>URL.revokeObjectURL(url));
   _blobCache.clear();
 
   const grid=document.getElementById('pgrid');
   const list=document.getElementById('plist');
   grid.innerHTML=''; list.innerHTML='';
-
-  if(!files.length){
-    grid.innerHTML='<div class="empty"><div class="eico">🌑</div><p>No media found</p></div>';
-    return;
-  }
+  if(!files.length){ grid.innerHTML='<div class="empty"><div class="eico">🌑</div><p>No media found</p></div>'; return; }
 
   lbFiles=files.filter(f=>!f.isVid);
-
   const gridFrag=document.createDocumentFragment();
   const listFrag=document.createDocumentFragment();
   const lazyImgs=[];
@@ -887,6 +719,7 @@ function render(files){
   files.forEach(f=>{
     const card=document.createElement('div');
     const isSel=selected.has(rotKey(f));
+    const isDupe=dupeKeys.has(rotKey(f));
     card.className='pcard'+(selMode?' sel-mode':'')+(isSel?' selected':'');
 
     if(f.isVid){
@@ -895,16 +728,18 @@ function render(files){
       card.innerHTML=`<div class="ph"><div class="ico">📷</div><span>HEIC</span></div><div class="pov"><span>${esc(f.name)}</span></div>`;
       if(!selMode) card.onclick=()=>openLb(f);
     } else {
-      // Placeholder div keeps column height while image loads
       const placeholder=document.createElement('div');
       placeholder.style.cssText='width:100%;padding-top:75%;background:var(--surface);';
-
       const img=document.createElement('img');
       img.alt=f.name;
       img.style.cssText='width:100%;display:none;';
-      img.onload=()=>{ placeholder.style.display='none'; img.style.display='block'; const r=getRot(f); if(r) applyImgRot(img,r); };
-
-      // Mark for lazy loading — observe the visible placeholder, not the hidden img
+      // Apply stored rotation immediately when image loads — persists without needing export
+      img.onload=()=>{
+        placeholder.style.display='none';
+        img.style.display='block';
+        const r=getRot(f);
+        if(r) applyImgRot(img,r);
+      };
       placeholder._lazyImg=img;
       placeholder._lazySrc=()=>getBlobUrl(f);
       lazyImgs.push(placeholder);
@@ -912,13 +747,33 @@ function render(files){
       const rot=getRot(f);
       const badge=document.createElement('div'); badge.className='rot-badge';
       if(rot&&!selMode){ badge.textContent=rot+'°'; badge.style.display='block'; }
+
       const ov=document.createElement('div'); ov.className='pov';
       ov.innerHTML=`<span>${esc(f.name)}</span>`;
+
       const rb=document.createElement('div'); rb.className='prot';
       rb.innerHTML=`<button class="prot-btn" title="Rotate CCW">↺</button><button class="prot-btn" title="Rotate CW">↻</button>`;
-      rb.children[0].onclick=e=>{ e.stopPropagation(); setRot(f,getRot(f)-90); if(img.src) applyImgRot(img,getRot(f)); badge.textContent=getRot(f)+'°'; badge.style.display=getRot(f)&&!selMode?'block':'none'; };
-      rb.children[1].onclick=e=>{ e.stopPropagation(); setRot(f,getRot(f)+90); if(img.src) applyImgRot(img,getRot(f)); badge.textContent=getRot(f)+'°'; badge.style.display=getRot(f)&&!selMode?'block':'none'; };
-      card.appendChild(placeholder); card.appendChild(img); card.appendChild(badge); card.appendChild(ov); card.appendChild(rb);
+      rb.children[0].onclick=e=>{
+        e.stopPropagation();
+        setRot(f,getRot(f)-90);
+        // Apply to visible img immediately — no export needed
+        if(img.src) applyImgRot(img,getRot(f));
+        badge.textContent=getRot(f)+'°'; badge.style.display=getRot(f)&&!selMode?'block':'none';
+        // Keep lightbox in sync if open on this file
+        if(document.getElementById('lb').classList.contains('on')&&lbFiles[lbIdx]===f) renderLb();
+      };
+      rb.children[1].onclick=e=>{
+        e.stopPropagation();
+        setRot(f,getRot(f)+90);
+        if(img.src) applyImgRot(img,getRot(f));
+        badge.textContent=getRot(f)+'°'; badge.style.display=getRot(f)&&!selMode?'block':'none';
+        if(document.getElementById('lb').classList.contains('on')&&lbFiles[lbIdx]===f) renderLb();
+      };
+
+      card.appendChild(placeholder); card.appendChild(img);
+      card.appendChild(badge); card.appendChild(ov); card.appendChild(rb);
+
+      if(isDupe){ const db=document.createElement('div'); db.className='dupe-badge'; db.textContent='DUPE'; card.appendChild(db); }
       if(!selMode) card.onclick=()=>openLb(f);
     }
 
@@ -929,25 +784,22 @@ function render(files){
     if(selMode&&!f.isVid){
       card.onclick=()=>{
         const k=rotKey(f);
-        if(selected.has(k)){ selected.delete(k); card.classList.remove('selected'); chk.textContent=''; }
-        else { selected.add(k); card.classList.add('selected'); chk.textContent='✓'; }
+        if(selected.has(k)){selected.delete(k);card.classList.remove('selected');chk.textContent='';}
+        else{selected.add(k);card.classList.add('selected');chk.textContent='✓';}
         updateBulkLabel();
       };
     }
     gridFrag.appendChild(card);
 
-    // List row — lazy thumb too
-    const row=document.createElement('div'); row.className='lrow'; row.onclick=()=>{ if(!f.isVid) openLb(f); };
+    // List row
+    const row=document.createElement('div'); row.className='lrow'; row.onclick=()=>{if(!f.isVid)openLb(f);};
     if(!f.isVid&&!f.isHeic){
       const th=document.createElement('img'); th.className='lth'; th.alt=f.name;
       th._lazySrc=()=>getBlobUrl(f);
       th.onload=()=>{ const r=getRot(f); if(r) th.style.transform=`rotate(${r}deg)`; };
       lazyImgs.push(th);
       row.appendChild(th);
-    } else {
-      const tp=document.createElement('div'); tp.className='lthp';
-      tp.textContent=f.isVid?'🎬':'📷'; row.appendChild(tp);
-    }
+    }else{ const tp=document.createElement('div'); tp.className='lthp'; tp.textContent=f.isVid?'🎬':'📷'; row.appendChild(tp); }
     const li=document.createElement('div'); li.className='li';
     li.innerHTML=`<div class="ln">${esc(f.name)}</div><div class="lp">${esc(f.path)}</div>`;
     const lsz=document.createElement('div'); lsz.className='lsz'; lsz.textContent=fmtSz(f.size);
@@ -957,21 +809,14 @@ function render(files){
   grid.appendChild(gridFrag);
   list.appendChild(listFrag);
 
-  // Single clean IntersectionObserver for all lazy images
   _imgObserver=new IntersectionObserver(entries=>{
     entries.forEach(e=>{
       if(!e.isIntersecting) return;
       const el=e.target;
-      if(el._lazySrc){
-        const img=el._lazyImg||el;
-        img.src=el._lazySrc();
-        delete el._lazySrc;
-        delete el._lazyImg;
-      }
+      if(el._lazySrc){ const img=el._lazyImg||el; img.src=el._lazySrc(); delete el._lazySrc; delete el._lazyImg; }
       _imgObserver.unobserve(el);
     });
   },{rootMargin:'800px 0px'});
-
   lazyImgs.forEach(img=>_imgObserver.observe(img));
 }
 
@@ -982,7 +827,9 @@ function setView(m){
   document.getElementById('plist').style.display=m==='list'?'block':'none';
 }
 
-// ── LIGHTBOX ──
+// ═══════════════════════════════════════════════════════
+// LIGHTBOX
+// ═══════════════════════════════════════════════════════
 function openLb(f){
   if(f.isVid) return;
   lbIdx=lbFiles.indexOf(f); if(lbIdx<0)return;
@@ -991,8 +838,10 @@ function openLb(f){
 function renderLb(){
   const f=lbFiles[lbIdx]; if(!f)return;
   const img=document.getElementById('lb-img');
+  img.style.opacity='1';
   img.src=f.isHeic?'':getBlobUrl(f);
   const deg=getRot(f);
+  // Rotation applied via CSS transform — persists in session without any export
   img.style.transform=deg?`rotate(${deg}deg)`:'';
   document.getElementById('lb-rot-label').textContent=deg+'°';
   document.getElementById('lb-fn').textContent=f.name;
@@ -1003,10 +852,9 @@ function closeLb(){ document.getElementById('lb').classList.remove('on'); }
 function navLb(d){ lbIdx=(lbIdx+d+lbFiles.length)%lbFiles.length; renderLb(); }
 function rotateLb(delta){
   const f=lbFiles[lbIdx]; if(!f)return;
-  setRot(f, getRot(f)+delta);
+  setRot(f,getRot(f)+delta);
   renderLb();
-  // also refresh the grid card if visible
-  doFilter();
+  doFilter(); // sync grid badge
 }
 async function autoRotateLb(){
   const f=lbFiles[lbIdx]; if(!f)return;
@@ -1019,27 +867,145 @@ async function autoRotateLb(){
 document.getElementById('lb').addEventListener('click',e=>{if(e.target===document.getElementById('lb'))closeLb();});
 document.addEventListener('keydown',e=>{
   if(!document.getElementById('lb').classList.contains('on'))return;
-  if(e.key==='Escape')closeLb();
-  if(e.key==='ArrowRight')navLb(1);
-  if(e.key==='ArrowLeft')navLb(-1);
-  if(e.key==='ArrowUp'||e.key==='r')rotateLb(90);
-  if(e.key==='ArrowDown'||e.key==='R')rotateLb(-90);
+  if(e.key==='Escape') closeLb();
+  if(e.key==='ArrowRight') navLb(1);
+  if(e.key==='ArrowLeft')  navLb(-1);
+  if(e.key==='ArrowUp'  ||e.key==='r') rotateLb(90);
+  if(e.key==='ArrowDown'||e.key==='R') rotateLb(-90);
 });
 
-function exifOrientToDeg(orientation){
-  // EXIF orientation values to degrees needed to correct them
-  const map={1:0,2:0,3:180,4:0,5:90,6:90,7:270,8:270};
-  return map[orientation]||0;
+// ═══════════════════════════════════════════════════════
+// SELECTION / BULK ROTATE
+// ═══════════════════════════════════════════════════════
+function toggleSelMode(){
+  selMode=!selMode; selected.clear();
+  const btn=document.getElementById('sel-toggle-btn');
+  btn.style.borderColor=selMode?'var(--accent)':'var(--border)';
+  btn.style.color=selMode?'var(--accent)':'var(--dim)';
+  document.getElementById('bulk-bar').classList.toggle('on',selMode);
+  updateBulkLabel(); doFilter();
+}
+function updateBulkLabel(){ document.getElementById('bulk-label').textContent=selected.size+' selected'; }
+function selectAll(){ _renderedFiles.forEach(f=>{if(!f.isVid)selected.add(rotKey(f));}); updateBulkLabel(); document.querySelectorAll('.pcard').forEach(c=>c.classList.add('selected')); document.querySelectorAll('.pchk').forEach(c=>c.textContent='✓'); }
+function bulkRotate(delta){ if(!selected.size)return; _renderedFiles.forEach(f=>{if(!selected.has(rotKey(f)))return; setRot(f,getRot(f)+delta);}); doFilter(); }
+async function bulkAutoRotate(){
+  if(!selected.size)return;
+  const targets=_renderedFiles.filter(f=>selected.has(rotKey(f))&&!f.isVid);
+  for(const f of targets){ const exif=await parseExif(f); setRot(f,exifOrientToDeg(exif.orientation||1)); }
+  doFilter();
+}
+function bulkClearRot(){ _renderedFiles.forEach(f=>{if(selected.has(rotKey(f)))rotations.delete(rotKey(f));}); doFilter(); }
+
+// ═══════════════════════════════════════════════════════
+// DUPLICATE DETECTION — by name + size hash (pure JS, no Python)
+// ═══════════════════════════════════════════════════════
+function runDupeCheck(){
+  const allFiles = Object.keys(allFolders).sort().flatMap(k=>allFolders[k].files);
+  const seen = {};
+  const dupes = [];
+  for(const f of allFiles){
+    const sig = f.name + '_' + f.size;
+    if(!seen[sig]){ seen[sig]=f; }
+    else { dupes.push({original:seen[sig], duplicate:f}); }
+  }
+  dupeResults=dupes;
+  dupeKeys.clear();
+  dupes.forEach(d=>dupeKeys.add(rotKey(d.duplicate)));
+
+  const bar=document.getElementById('dupe-bar');
+  if(!dupes.length){
+    bar.classList.remove('on');
+    alert('✅ No duplicates found — all files appear unique!');
+    return;
+  }
+  document.getElementById('dupe-label').textContent=dupes.length+' duplicate'+(dupes.length!==1?'s':'')+' found';
+  bar.classList.add('on');
+  doFilter(); // re-render with DUPE badges
+}
+
+function clearDupes(){
+  dupeResults=[]; dupeKeys.clear();
+  document.getElementById('dupe-bar').classList.remove('on');
+  doFilter();
+}
+
+function showDupeModal(){
+  const card=document.getElementById('prog-card');
+  const modal=document.getElementById('prog-modal');
+
+  const rows=dupeResults.map((d,i)=>`
+    <div class="dup-row" data-idx="${i}">
+      <span class="dup-name" title="${esc(d.duplicate.path+'/'+d.duplicate.name)}">${esc(d.duplicate.name)}</span>
+      <span class="dup-path">${esc(d.duplicate.path.split('/').pop())}</span>
+      <button class="dup-del" onclick="deleteSingleDupe(${i},this)">🗑</button>
+    </div>`).join('');
+
+  card.innerHTML=`
+    <div class="prog-phase">Duplicate Review</div>
+    <div style="font-family:'Playfair Display',serif;font-size:24px;color:var(--white);margin-bottom:10px">
+      ${dupeResults.length} Duplicate${dupeResults.length!==1?'s':''}
+    </div>
+    <div style="font-size:10px;color:var(--muted);letter-spacing:.06em;margin-bottom:14px">
+      Detected by matching filename &amp; file size. Click 🗑 to delete individual files.
+    </div>
+    <div class="modal-list">${rows}</div>
+    <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap">
+      <button onclick="deleteAllDupes()" style="padding:10px 22px;background:var(--danger);color:#fff;border:none;font-family:'DM Mono',monospace;font-size:10px;letter-spacing:.2em;text-transform:uppercase;cursor:pointer">🗑 Delete All</button>
+      <button onclick="document.getElementById('prog-modal').classList.remove('on')" style="padding:10px 22px;background:transparent;border:1px solid var(--border);color:var(--dim);font-family:'DM Mono',monospace;font-size:10px;letter-spacing:.15em;text-transform:uppercase;cursor:pointer">Close</button>
+    </div>`;
+  modal.classList.add('on');
+}
+
+// Delete a single duplicate from the filesystem
+async function deleteSingleDupe(idx, btn){
+  const d=dupeResults[idx];
+  if(!d||!d.duplicate.handle) return;
+  btn.textContent='…'; btn.disabled=true;
+  try{
+    await d.duplicate.handle.remove();
+    dupeKeys.delete(rotKey(d.duplicate));
+    dupeResults.splice(idx,1);
+    btn.closest('.dup-row').remove();
+    document.getElementById('dupe-label').textContent=dupeResults.length+' duplicate'+(dupeResults.length!==1?'s':'')+' found';
+    if(!dupeResults.length){ clearDupes(); document.getElementById('prog-modal').classList.remove('on'); }
+    // Remove from allFolders
+    removeSingleFileFromState(d.duplicate);
+    doFilter();
+  }catch(e){
+    btn.textContent='🗑'; btn.disabled=false;
+    alert('Could not delete: '+e.message);
+  }
+}
+
+async function deleteAllDupes(){
+  if(!dupeResults.length) return;
+  if(!confirm(`Permanently delete ${dupeResults.length} duplicate file${dupeResults.length!==1?'s':''}? This cannot be undone.`)) return;
+  document.getElementById('prog-modal').classList.remove('on');
+  let deleted=0, errors=0;
+  for(const d of dupeResults){
+    if(d.duplicate.handle){
+      try{ await d.duplicate.handle.remove(); deleted++; removeSingleFileFromState(d.duplicate); }
+      catch(e){ errors++; }
+    }
+  }
+  clearDupes();
+  doFilter();
+  alert(`Done — deleted ${deleted} file${deleted!==1?'s':''}${errors?` (${errors} error${errors!==1?'s':''})`:''}.`);
+}
+
+function removeSingleFileFromState(f){
+  const folder=allFolders[f.path];
+  if(folder) folder.files=folder.files.filter(x=>rotKey(x)!==rotKey(f));
 }
 
 // ═══════════════════════════════════════════════════════
-// EXIF PARSER (inline, no library)
+// EXIF PARSER
 // ═══════════════════════════════════════════════════════
 async function parseExif(fileObj){
+  if(!fileObj.file) return {date:null,gps:null,orientation:1};
   if(!fileObj.name.toLowerCase().match(/\.(jpg|jpeg)$/)) return {date:null,gps:null,orientation:1};
   try{
-    const blob=fileObj.file.slice(0,131072);
-    const buf=await blob.arrayBuffer();
+    const buf=await fileObj.file.slice(0,131072).arrayBuffer();
     const dv=new DataView(buf);
     if(dv.getUint16(0)!==0xFFD8) return {date:null,gps:null,orientation:1};
     let pos=2;
@@ -1047,31 +1013,26 @@ async function parseExif(fileObj){
       const marker=dv.getUint16(pos);
       if(marker===0xFFE1){
         const segLen=dv.getUint16(pos+2);
-        if(dv.getUint8(pos+4)===0x45&&dv.getUint8(pos+5)===0x78&&
-           dv.getUint8(pos+6)===0x69&&dv.getUint8(pos+7)===0x66){
-          return parseTiff(dv, pos+10);
-        }
+        if(dv.getUint8(pos+4)===0x45&&dv.getUint8(pos+5)===0x78&&dv.getUint8(pos+6)===0x69&&dv.getUint8(pos+7)===0x66)
+          return parseTiff(dv,pos+10);
         pos+=2+segLen;
-      } else if(marker===0xFFDA){ break;
-      } else if((marker&0xFF00)===0xFF00&&marker!==0xFF00){
-        pos+=2+dv.getUint16(pos+2);
-      } else { break; }
+      }else if(marker===0xFFDA){break;}
+      else if((marker&0xFF00)===0xFF00&&marker!==0xFF00){pos+=2+dv.getUint16(pos+2);}
+      else{break;}
     }
   }catch(e){}
   return {date:null,gps:null,orientation:1};
 }
 
-function parseTiff(dv, base){
+function parseTiff(dv,base){
   try{
     const le=dv.getUint16(base)===0x4949;
-    const r16=o=>dv.getUint16(o,le);
-    const r32=o=>dv.getUint32(o,le);
+    const r16=o=>dv.getUint16(o,le); const r32=o=>dv.getUint32(o,le);
     const ifd0Abs=base+r32(base+4);
     let date=null,exifPtr=null,gpsPtr=null,orientation=1;
     const n0=r16(ifd0Abs);
     for(let i=0;i<n0&&i<200;i++){
-      const e=ifd0Abs+2+i*12;
-      if(e+12>dv.byteLength) break;
+      const e=ifd0Abs+2+i*12; if(e+12>dv.byteLength)break;
       const tag=r16(e);
       if(tag===0x8769) exifPtr=base+r32(e+8);
       if(tag===0x8825) gpsPtr=base+r32(e+8);
@@ -1081,8 +1042,7 @@ function parseTiff(dv, base){
     if(exifPtr){
       const n=r16(exifPtr);
       for(let i=0;i<n&&i<500;i++){
-        const e=exifPtr+2+i*12;
-        if(e+12>dv.byteLength) break;
+        const e=exifPtr+2+i*12; if(e+12>dv.byteLength)break;
         const tag=r16(e);
         if(tag===0x9003){date=readStr(dv,base+r32(e+8),19);break;}
         if(tag===0x9004&&!date) date=readStr(dv,base+r32(e+8),19);
@@ -1093,385 +1053,276 @@ function parseTiff(dv, base){
       let latRef='N',lonRef='E',lat=null,lon=null;
       const n=r16(gpsPtr);
       for(let i=0;i<n&&i<50;i++){
-        const e=gpsPtr+2+i*12;
-        if(e+12>dv.byteLength) break;
+        const e=gpsPtr+2+i*12; if(e+12>dv.byteLength)break;
         const tag=r16(e);
-        if(tag===0x01) latRef=String.fromCharCode(dv.getUint8(e+8))||'N';
-        if(tag===0x03) lonRef=String.fromCharCode(dv.getUint8(e+8))||'E';
-        if(tag===0x02) lat=readRat3(dv,base+r32(e+8),le);
-        if(tag===0x04) lon=readRat3(dv,base+r32(e+8),le);
+        if(tag===0x01)latRef=String.fromCharCode(dv.getUint8(e+8))||'N';
+        if(tag===0x03)lonRef=String.fromCharCode(dv.getUint8(e+8))||'E';
+        if(tag===0x02)lat=readRat3(dv,base+r32(e+8),le);
+        if(tag===0x04)lon=readRat3(dv,base+r32(e+8),le);
       }
-      if(lat!==null&&lon!==null&&!isNaN(lat)&&!isNaN(lon)){
-        gps={lat:latRef==='S'?-lat:lat, lon:lonRef==='W'?-lon:lon};
-      }
+      if(lat!==null&&lon!==null&&!isNaN(lat)&&!isNaN(lon))
+        gps={lat:latRef==='S'?-lat:lat,lon:lonRef==='W'?-lon:lon};
     }
     return {date,gps,orientation};
   }catch(e){return {date:null,gps:null,orientation:1};}
 }
 
 function readStr(dv,offset,maxLen){
-  if(offset<0||offset>=dv.byteLength) return null;
+  if(offset<0||offset>=dv.byteLength)return null;
   let s='';
   for(let i=0;i<maxLen;i++){
-    if(offset+i>=dv.byteLength) break;
+    if(offset+i>=dv.byteLength)break;
     const c=dv.getUint8(offset+i);
-    if(c===0) break;
+    if(c===0)break;
     s+=String.fromCharCode(c);
   }
   return s||null;
 }
-
 function readRat3(dv,offset,le){
-  if(offset<0||offset+24>dv.byteLength) return null;
+  if(offset<0||offset+24>dv.byteLength)return null;
   const r32=o=>dv.getUint32(o,le);
-  const d0=r32(offset+4); if(!d0)return null;
+  const d0=r32(offset+4);if(!d0)return null;
   const d1=r32(offset+12);if(!d1)return null;
   const d2=r32(offset+20);if(!d2)return null;
-  const deg=r32(offset)/d0;
-  const min=r32(offset+8)/d1;
-  const sec=r32(offset+16)/d2;
-  return deg+min/60+sec/3600;
+  return r32(offset)/d0 + r32(offset+8)/d1/60 + r32(offset+16)/d2/3600;
+}
+
+function exifOrientToDeg(orientation){
+  return {1:0,2:0,3:180,4:0,5:90,6:90,7:270,8:270}[orientation]||0;
 }
 
 // ═══════════════════════════════════════════════════════
-// DATE HELPERS
+// DATE & PATH HELPERS
 // ═══════════════════════════════════════════════════════
-function exifToPath(exifDate, mode){
-  let year,month,day;
-  if(exifDate&&exifDate.match(/^\d{4}:\d{2}:\d{2}/)){
-    [year,month,day]=exifDate.split(':');
-  } else {
-    return 'No Date';
-  }
+function exifToPath(exifDate,mode){
+  if(!exifDate?.match(/^\d{4}:\d{2}:\d{2}/)) return 'No Date';
+  const [year,month,day]=exifDate.split(':');
   const mName=MONTH_NAMES[parseInt(month,10)-1]||month;
-  if(mode==='date-y') return year;
+  if(mode==='date-y')  return year;
   if(mode==='date-ym') return `${year}/${year}-${month} ${mName}`;
-  if(mode==='date-ymd') return `${year}/${year}-${month} ${mName}/${year}-${month}-${day}`;
-  return year;
+  return `${year}/${year}-${month} ${mName}/${year}-${month}-${day}`;
 }
 
 function fileModDate(f,mode){
   const d=new Date(f.file.lastModified);
-  const y=d.getFullYear(), m=String(d.getMonth()+1).padStart(2,'0'), day=String(d.getDate()).padStart(2,'0');
-  const fake=`${y}:${m}:${day}`;
-  return exifToPath(fake,mode);
+  const y=d.getFullYear(),m=String(d.getMonth()+1).padStart(2,'0'),day=String(d.getDate()).padStart(2,'0');
+  return exifToPath(`${y}:${m}:${day}`,mode);
 }
 
-// ═══════════════════════════════════════════════════════
-// REVERSE GEOCODING (Nominatim, 1 req/sec throttle)
-// ═══════════════════════════════════════════════════════
 let lastGeoFetch=0;
 async function reverseGeocode(lat,lon){
   const key=`${lat.toFixed(2)},${lon.toFixed(2)}`;
   if(geoCache[key]) return geoCache[key];
-  const now=Date.now();
-  const wait=Math.max(0,1100-(now-lastGeoFetch));
+  const wait=Math.max(0,1100-(Date.now()-lastGeoFetch));
   if(wait>0) await sleep(wait);
   lastGeoFetch=Date.now();
   try{
-    const url=`https://nominatim.openstreetmap.org/reverse?lat=${lat}&lon=${lon}&format=json&zoom=10`;
-    const resp=await fetch(url,{headers:{'User-Agent':'Luminary-PhotoOrganizer/1.0'}});
-    const data=await resp.json();
+    const data=await(await fetch(`https://nominatim.openstreetmap.org/reverse?lat=${lat}&lon=${lon}&format=json&zoom=10`,{headers:{'User-Agent':'Luminary/1.0'}})).json();
     const addr=data.address||{};
-    const country=addr.country||'Unknown Country';
-    const city=addr.city||addr.town||addr.village||addr.county||addr.state||'Unknown City';
-    const result=`${country}/${city}`;
-    geoCache[key]=result;
-    return result;
-  }catch(e){
-    geoCache[key]='Unknown Country/Unknown City';
-    return geoCache[key];
-  }
+    const r=`${addr.country||'Unknown Country'}/${addr.city||addr.town||addr.village||addr.county||addr.state||'Unknown City'}`;
+    geoCache[key]=r; return r;
+  }catch(e){ geoCache[key]='Unknown Country/Unknown City'; return geoCache[key]; }
 }
 
 // ═══════════════════════════════════════════════════════
-// EXPORT DRAWER UI
+// EXPORT DRAWER
 // ═══════════════════════════════════════════════════════
 function openDrawer(){
   document.getElementById('drawer').classList.add('open');
   document.getElementById('dr-overlay').classList.add('on');
   document.body.style.overflow='hidden';
-  // Reset preview
-  document.getElementById('preview-box').classList.remove('on');
-  document.getElementById('preview-summary').textContent='';
-  // Reset footer
   document.getElementById('dr-footer-main').style.display='flex';
   document.getElementById('dr-footer-dest').style.display='none';
   _exportDestHandle=null; _exportSourceFiles=null;
-  // Reset file type
-  fileType='all';
-  ['all','photos','videos'].forEach(v=>document.getElementById('ft-'+v).classList.toggle('on',v==='all'));
-  // Reset rotation
   exportRot='none';
   ['none','manual','auto'].forEach(v=>document.getElementById('rot-'+v).classList.toggle('on',v==='none'));
 }
-function closeDrawer(){
-  document.getElementById('drawer').classList.remove('open');
-  document.getElementById('dr-overlay').classList.remove('on');
-  document.body.style.overflow='';
-}
+function closeDrawer(){ document.getElementById('drawer').classList.remove('open'); document.getElementById('dr-overlay').classList.remove('on'); document.body.style.overflow=''; }
 
-function selectMode(el,val){
-  document.querySelectorAll('.opt[onclick^="selectMode"]').forEach(o=>o.classList.remove('sel'));
-  el.classList.add('sel');
-  exportMode=val;
-  document.getElementById('preview-box').classList.remove('on');
-  document.getElementById('preview-summary').textContent='';
-}
-
-function selectApply(val){
-  applyTo=val;
-  document.getElementById('apply-all').classList.toggle('on',val==='all');
-  document.getElementById('apply-folder').classList.toggle('on',val==='folder');
-}
-
-function selectFileType(val){
-  fileType=val;
-  ['all','photos','videos'].forEach(v=>document.getElementById('ft-'+v).classList.toggle('on',v===val));
-}
-
+function selectMode(el,val){ document.querySelectorAll('.opt[onclick^="selectMode"]').forEach(o=>o.classList.remove('sel')); el.classList.add('sel'); exportMode=val; }
+function selectApply(val){ applyTo=val; document.getElementById('apply-all').classList.toggle('on',val==='all'); document.getElementById('apply-folder').classList.toggle('on',val==='folder'); }
+function selectExportRot(val){ exportRot=val; ['none','manual','auto'].forEach(v=>document.getElementById('rot-'+v).classList.toggle('on',v===val)); }
 function selectAction(el,val){
-  document.getElementById('act-export').classList.remove('sel');
-  document.getElementById('act-move').classList.remove('sel');
-  el.classList.add('sel');
-  exportAction=val;
+  document.getElementById('act-export').classList.remove('sel'); document.getElementById('act-move').classList.remove('sel');
+  el.classList.add('sel'); exportAction=val;
   document.getElementById('danger-box').classList.toggle('on',val==='move');
-  document.getElementById('dr-go-btn').textContent=
-    val==='move'? '⚡ Reorganize Drive →' : 'Choose Destination & Continue →';
-  // Reset dest footer if user switches action
+  document.getElementById('dr-go-btn').textContent=val==='move'?'⚡ Reorganize Drive →':'Choose Destination & Continue →';
   document.getElementById('dr-footer-dest').style.display='none';
   document.getElementById('dr-footer-main').style.display='flex';
   _exportDestHandle=null; _exportSourceFiles=null;
 }
 
-function selectExportRot(val){
-  exportRot=val;
-  ['none','manual','auto'].forEach(v=>document.getElementById('rot-'+v).classList.toggle('on',v===val));
-}
+let _exportDestHandle=null, _exportSourceFiles=null;
 
-// Bake rotation into a new Blob via canvas (JPEG only; others pass through)
-async function bakeRotation(fileObj, deg){
-  if(!deg||(!fileObj.name.toLowerCase().match(/\.(jpg|jpeg|png|webp|gif|bmp)$/))) return null;
-  return new Promise(resolve=>{
-    const img=new Image();
-    const url=URL.createObjectURL(fileObj.file);
-    img.onload=()=>{
-      URL.revokeObjectURL(url);
-      const rad=deg*Math.PI/180;
-      const swap=deg===90||deg===270;
-      const w=swap?img.height:img.width;
-      const h=swap?img.width:img.height;
-      const c=document.createElement('canvas'); c.width=w; c.height=h;
-      const ctx=c.getContext('2d');
-      ctx.translate(w/2,h/2);
-      ctx.rotate(rad);
-      ctx.drawImage(img,-img.width/2,-img.height/2);
-      c.toBlob(blob=>resolve(blob),'image/jpeg',0.92);
-    };
-    img.onerror=()=>{ URL.revokeObjectURL(url); resolve(null); };
-    img.src=url;
-  });
-}
-
-// Holds state between the two-step export flow
-let _exportDestHandle = null;
-let _exportSourceFiles = null;
-
-// Step 1 — called directly from button click (user gesture preserved)
 async function startExport(){
-  let sourceFiles = applyTo==='all'
-    ? Object.keys(allFolders).sort().flatMap(k=>allFolders[k].files)
-    : curFiles;
-
-  if(fileType==='photos') sourceFiles=sourceFiles.filter(f=>!f.isVid);
-  if(fileType==='videos') sourceFiles=sourceFiles.filter(f=>f.isVid);
-
-  if(!sourceFiles.length){ alert('No files match the selected type.'); return; }
-  _exportSourceFiles = sourceFiles;
-
+  let sourceFiles=applyTo==='all'?Object.keys(allFolders).sort().flatMap(k=>allFolders[k].files):curFiles;
+  if(!sourceFiles.length){alert('No files to export.');return;}
+  _exportSourceFiles=sourceFiles;
   if(exportAction==='export'){
-    // Must pick destination HERE, inside the direct click handler
     let destHandle;
-    try{
-      destHandle = await window.showDirectoryPicker({mode:'readwrite'});
-    }catch(e){ return; } // user cancelled
-    _exportDestHandle = destHandle;
-
-    // Show destination name and switch footer
-    document.getElementById('dest-name').textContent = destHandle.name;
-    document.getElementById('dr-footer-main').style.display = 'none';
-    document.getElementById('dr-footer-dest').style.display = 'flex';
-  } else {
-    // Move mode — destination is the root drive, no picker needed
-    _exportDestHandle = rootDirHandle;
-    // Go straight to confirm
+    try{ destHandle=await window.showDirectoryPicker({mode:'readwrite'}); }catch(e){return;}
+    _exportDestHandle=destHandle;
+    document.getElementById('dest-name').textContent=destHandle.name;
+    document.getElementById('dr-footer-main').style.display='none';
+    document.getElementById('dr-footer-dest').style.display='flex';
+  }else{
+    _exportDestHandle=rootDirHandle;
     await confirmExport();
   }
 }
 
-function cancelDestPick(){
-  _exportDestHandle = null;
-  _exportSourceFiles = null;
-  document.getElementById('dr-footer-dest').style.display = 'none';
-  document.getElementById('dr-footer-main').style.display = 'flex';
-}
+function cancelDestPick(){ _exportDestHandle=null; _exportSourceFiles=null; document.getElementById('dr-footer-dest').style.display='none'; document.getElementById('dr-footer-main').style.display='flex'; }
 
-// Step 2 — runs the actual EXIF + copy/move after destination is confirmed
 async function confirmExport(){
-  const sourceFiles = _exportSourceFiles;
-  const destHandle  = _exportDestHandle;
-  if(!sourceFiles||!destHandle){ return; }
-
+  const sourceFiles=_exportSourceFiles, destHandle=_exportDestHandle;
+  if(!sourceFiles||!destHandle) return;
   closeDrawer();
-  // reset footer for next time
-  document.getElementById('dr-footer-dest').style.display = 'none';
-  document.getElementById('dr-footer-main').style.display = 'flex';
+  document.getElementById('dr-footer-dest').style.display='none';
+  document.getElementById('dr-footer-main').style.display='flex';
 
-  // ── Phase 1: Read EXIF ──
-  showProg('Reading photo metadata…','Phase 1 of '+(exportMode.includes('place')?'3':'2'));
+  // Phase 1: EXIF
+  showProg('Reading metadata…','Phase 1');
   const enriched=[];
   for(let i=0;i<sourceFiles.length;i++){
     const f=sourceFiles[i];
     const exif=await parseExif(f);
-    enriched.push({...f, exif});
-    setProg(i+1, sourceFiles.length, f.name, 'Reading metadata');
+    enriched.push({...f,exif});
+    setProg(i+1,sourceFiles.length,f.name,'Reading metadata');
     if(i%10===0) await sleep(0);
   }
 
-  // ── Phase 2: Geocode (if needed) ──
+  // Phase 2: Geocode
   if(exportMode==='place'||exportMode==='place-date'){
     const uniqueCoords={};
-    enriched.forEach(f=>{
-      if(f.exif?.gps){
-        const k=`${f.exif.gps.lat.toFixed(2)},${f.exif.gps.lon.toFixed(2)}`;
-        uniqueCoords[k]=f.exif.gps;
-      }
-    });
+    enriched.forEach(f=>{ if(f.exif?.gps){const k=`${f.exif.gps.lat.toFixed(2)},${f.exif.gps.lon.toFixed(2)}`; uniqueCoords[k]=f.exif.gps;} });
     const coordList=Object.entries(uniqueCoords);
-    showProg(`Looking up ${coordList.length} location${coordList.length!==1?'s':''}…`,'Phase 2 of 3');
-    for(let i=0;i<coordList.length;i++){
-      const [,coords]=coordList[i];
-      await reverseGeocode(coords.lat,coords.lon);
-      setProg(i+1,coordList.length,`Location ${i+1} of ${coordList.length}`,'Geocoding');
-    }
+    showProg(`Looking up ${coordList.length} location${coordList.length!==1?'s':''}…`,'Phase 2');
+    for(let i=0;i<coordList.length;i++){ const [,c]=coordList[i]; await reverseGeocode(c.lat,c.lon); setProg(i+1,coordList.length,`Location ${i+1}`,'Geocoding'); }
   }
 
-  // ── Build folder map ──
+  // Build folder map
   const folderMap={};
-  for(const f of enriched){
-    const path=getTargetPath(f);
-    if(!folderMap[path]) folderMap[path]=[];
-    folderMap[path].push(f);
-  }
+  for(const f of enriched){ const p=getTargetPath(f); if(!folderMap[p])folderMap[p]=[]; folderMap[p].push(f); }
 
-  // ── Show folder-structure preview modal (no async destination pick here) ──
   hideProg();
-  const confirmed=await showExportPreview(folderMap, enriched.length, exportAction);
+  const confirmed=await showExportPreview(folderMap,enriched.length,exportAction);
   if(!confirmed) return;
 
-  // ── Phase 3: Copy / Move files ──
+  // Copy / Move
   const phaseLabel=exportAction==='move'?'Moving files…':'Copying files…';
-  showProg(phaseLabel, exportAction==='move'?'Phase 3 of 3':'Phase 2 of 2');
-  const errors=[];
-  let done=0;
+  showProg(phaseLabel,exportAction==='move'?'Phase 3':'Phase 2');
+  const errors=[]; let done=0;
 
-  for(const [folderPath, files] of Object.entries(folderMap)){
+  for(const [folderPath,files] of Object.entries(folderMap)){
     let dirHandle=destHandle;
     for(const part of folderPath.split('/')){
       if(!part||part==='.') continue;
       try{ dirHandle=await dirHandle.getDirectoryHandle(sanitize(part),{create:true}); }
-      catch(e){ errors.push(`Cannot create folder: ${folderPath}`); break; }
+      catch(e){ errors.push('Cannot create folder: '+folderPath); break; }
     }
-
     for(const f of files){
       try{
-        // Determine rotation to bake
         let deg=0;
         if(exportRot==='manual') deg=getRot(f);
         else if(exportRot==='auto') deg=exifOrientToDeg(f.exif?.orientation||1);
 
-        const fname=await uniqueFileName(dirHandle, f.name);
+        const fname=await uniqueFileName(dirHandle,f.name);
         const fh=await dirHandle.getFileHandle(fname,{create:true});
         const writable=await fh.createWritable();
-        if(deg&&!f.isVid){
-          const baked=await bakeRotation(f, deg);
-          await writable.write(baked||f.file);
-        } else {
-          await writable.write(f.file);
-        }
+        if(deg&&!f.isVid){ const baked=await bakeRotation(f,deg); await writable.write(baked||f.file); }
+        else { await writable.write(f.file); }
         await writable.close();
-
-        if(exportAction==='move'&&f.handle){
-          try{ await f.handle.remove(); }catch(e){}
-        }
-
+        if(exportAction==='move'&&f.handle){ try{await f.handle.remove();}catch(e){} }
         done++;
-        setProg(done, enriched.length, f.name, phaseLabel);
+        setProg(done,enriched.length,f.name,phaseLabel);
         if(done%5===0) await sleep(0);
-      }catch(e){
-        errors.push(`${f.name}: ${e.message}`);
-      }
+      }catch(e){ errors.push(`${f.name}: ${e.message}`); }
     }
   }
-
-  showDone(done, Object.keys(folderMap).length, errors);
+  showDone(done,Object.keys(folderMap).length,errors);
 }
 
 function getTargetPath(f){
-  const mode=exportMode;
   const exifDate=f.exif?.date;
-  const fallbackDate=()=>fileModDate(f, mode.startsWith('date')?mode:'date-y');
-
-  if(mode==='flat') return '.';
-  if(mode==='by-type') return f.isVid ? 'Videos' : 'Photos';
-
-  if(mode==='date-ymd'||mode==='date-ym'||mode==='date-y'){
-    return exifDate ? exifToPath(exifDate,mode) : fallbackDate();
-  }
-  if(mode==='place'){
-    if(f.exif?.gps){
-      const k=`${f.exif.gps.lat.toFixed(2)},${f.exif.gps.lon.toFixed(2)}`;
-      return geoCache[k]||'Unknown Country/Unknown City';
-    }
+  const fallbackDate=()=>fileModDate(f,exportMode.startsWith('date')?exportMode:'date-y');
+  if(exportMode==='flat') return '.';
+  if(exportMode==='by-type') return f.isVid?'Videos':'Photos';
+  if(['date-ymd','date-ym','date-y'].includes(exportMode)) return exifDate?exifToPath(exifDate,exportMode):fallbackDate();
+  if(exportMode==='place'){
+    if(f.exif?.gps){const k=`${f.exif.gps.lat.toFixed(2)},${f.exif.gps.lon.toFixed(2)}`; return geoCache[k]||'Unknown Country/Unknown City';}
     return 'No Location';
   }
-  if(mode==='place-date'){
+  if(exportMode==='place-date'){
     let place='No Location';
-    if(f.exif?.gps){
-      const k=`${f.exif.gps.lat.toFixed(2)},${f.exif.gps.lon.toFixed(2)}`;
-      place=geoCache[k]||'Unknown Country/Unknown City';
-    }
+    if(f.exif?.gps){const k=`${f.exif.gps.lat.toFixed(2)},${f.exif.gps.lon.toFixed(2)}`; place=geoCache[k]||'Unknown Country/Unknown City';}
     const year=exifDate?exifDate.slice(0,4):String(new Date(f.file.lastModified).getFullYear());
     return `${place}/${year}`;
   }
   return 'Unsorted';
 }
 
-async function uniqueFileName(dirHandle, name){
+async function uniqueFileName(dirHandle,name){
   try{
     await dirHandle.getFileHandle(name);
-    // exists — rename
     const dot=name.lastIndexOf('.');
-    const base=dot>0?name.slice(0,dot):name;
-    const ext=dot>0?name.slice(dot):'';
+    const base=dot>0?name.slice(0,dot):name, ext=dot>0?name.slice(dot):'';
     for(let n=1;n<9999;n++){
-      const candidate=`${base}_${n}${ext}`;
-      try{ await dirHandle.getFileHandle(candidate); }
-      catch(e){ return candidate; }
+      const c=`${base}_${n}${ext}`;
+      try{await dirHandle.getFileHandle(c);}catch(e){return c;}
     }
-  }catch(e){ return name; }
+  }catch(e){return name;}
   return name;
 }
 
-// ═══════════════════════════════════════════════════════
-// PREVIEW DIALOG
-// ═══════════════════════════════════════════════════════
-function showExportPreview(folderMap, totalFiles, action){
+// Bake rotation into canvas without requiring export first
+async function bakeRotation(fileObj,deg){
+  if(!fileObj.file||!deg||!fileObj.name.toLowerCase().match(/\.(jpg|jpeg|png|webp|gif|bmp)$/)) return null;
   return new Promise(resolve=>{
-    const modal=document.getElementById('prog-modal');
-    const card=document.getElementById('prog-card');
-    modal.classList.add('on');
+    const img=new Image();
+    const url=URL.createObjectURL(fileObj.file);
+    img.onload=()=>{
+      URL.revokeObjectURL(url);
+      const swap=deg===90||deg===270;
+      const w=swap?img.height:img.width, h=swap?img.width:img.height;
+      const c=document.createElement('canvas'); c.width=w; c.height=h;
+      const ctx=c.getContext('2d');
+      ctx.translate(w/2,h/2); ctx.rotate(deg*Math.PI/180);
+      ctx.drawImage(img,-img.width/2,-img.height/2);
+      c.toBlob(blob=>resolve(blob),'image/jpeg',0.92);
+    };
+    img.onerror=()=>{URL.revokeObjectURL(url);resolve(null);};
+    img.src=url;
+  });
+}
 
+// ═══════════════════════════════════════════════════════
+// PROGRESS MODAL
+// ═══════════════════════════════════════════════════════
+function showProg(sub,phase){
+  const modal=document.getElementById('prog-modal'); const card=document.getElementById('prog-card');
+  modal.classList.add('on');
+  card.innerHTML=`
+    <div class="prog-phase" id="prog-phase">${esc(phase||'')}</div>
+    <div class="prog-title" id="prog-title">0</div>
+    <div class="prog-sub" id="prog-sub">${esc(sub)}</div>
+    <div class="prog-bar-track"><div class="prog-bar-fill" id="prog-bar" style="width:0%"></div></div>
+    <div class="prog-fraction" id="prog-fraction">0 / 0</div>`;
+}
+function setProg(done,total,name,phase){
+  const pct=total>0?Math.round(done/total*100):0;
+  const el=id=>document.getElementById(id);
+  if(el('prog-title')) el('prog-title').textContent=done.toLocaleString();
+  if(el('prog-bar'))   el('prog-bar').style.width=pct+'%';
+  if(el('prog-fraction')) el('prog-fraction').textContent=`${done.toLocaleString()} / ${total.toLocaleString()}`;
+  if(el('prog-sub')&&name)  el('prog-sub').textContent=name;
+  if(el('prog-phase')&&phase) el('prog-phase').textContent=phase;
+}
+function hideProg(){ document.getElementById('prog-modal').classList.remove('on'); }
+
+function showExportPreview(folderMap,totalFiles,action){
+  return new Promise(resolve=>{
+    const modal=document.getElementById('prog-modal'); const card=document.getElementById('prog-card');
+    modal.classList.add('on');
     const folderKeys=Object.keys(folderMap).sort();
     const previewHtml=folderKeys.slice(0,30).map(path=>{
       const parts=path.split('/');
@@ -1480,22 +1331,18 @@ function showExportPreview(folderMap, totalFiles, action){
       return `<div>${indent}<span style="color:var(--accent)">📁 ${esc(name)}</span> <span style="color:var(--muted);font-size:9px">${folderMap[path].length} file${folderMap[path].length!==1?'s':''}</span></div>`;
     }).join('');
     const more=folderKeys.length>30?`<div style="color:var(--muted);margin-top:6px">… and ${folderKeys.length-30} more folders</div>`:'';
-
     const actionLabel=action==='move'
-      ? `<span style="color:var(--danger)">⚡ Move ${totalFiles.toLocaleString()} files into ${folderKeys.length} folders (originals will be deleted)</span>`
-      : `Copy ${totalFiles.toLocaleString()} files into ${folderKeys.length} folders`;
-
+      ?`<span style="color:var(--danger)">⚡ Move ${totalFiles.toLocaleString()} files (originals deleted)</span>`
+      :`Copy ${totalFiles.toLocaleString()} files into ${folderKeys.length} folders`;
     card.innerHTML=`
       <div class="prog-phase">Export Preview</div>
       <div style="font-family:'Playfair Display',serif;font-size:24px;color:var(--white);margin-bottom:10px">Folder Structure</div>
       <div style="font-size:10px;color:var(--muted);margin-bottom:18px;letter-spacing:.06em">${actionLabel}</div>
-      <div style="background:var(--surface);border:1px solid var(--border);padding:14px 16px;max-height:200px;overflow-y:auto;text-align:left;font-size:10px;line-height:2;margin-bottom:24px">
-        ${previewHtml}${more}
-      </div>
+      <div style="background:var(--surface);border:1px solid var(--border);padding:14px 16px;max-height:200px;overflow-y:auto;text-align:left;font-size:10px;line-height:2;margin-bottom:24px">${previewHtml}${more}</div>
       <div style="display:flex;gap:10px;justify-content:center">
         <button onclick="document.getElementById('prog-modal').classList.remove('on');window._exportResolve(true)"
           style="padding:11px 32px;background:var(--accent);color:var(--bg);border:none;font-family:'DM Mono',monospace;font-size:11px;letter-spacing:.2em;text-transform:uppercase;cursor:pointer">
-          ${action==='move'?'⚡ Start Reorganizing':'Start Export'}
+          ${action==='move'?'⚡ Start':'Start Export'}
         </button>
         <button onclick="document.getElementById('prog-modal').classList.remove('on');window._exportResolve(false)"
           style="padding:11px 24px;background:transparent;border:1px solid var(--border);color:var(--dim);font-family:'DM Mono',monospace;font-size:10px;letter-spacing:.15em;text-transform:uppercase;cursor:pointer">
@@ -1506,64 +1353,24 @@ function showExportPreview(folderMap, totalFiles, action){
   });
 }
 
-// ═══════════════════════════════════════════════════════
-// PROGRESS MODAL
-// ═══════════════════════════════════════════════════════
-function showProg(sub, phase){
-  const modal=document.getElementById('prog-modal');
-  const card=document.getElementById('prog-card');
+function showDone(done,folders,errors){
+  const modal=document.getElementById('prog-modal'); const card=document.getElementById('prog-card');
   modal.classList.add('on');
-  card.innerHTML=`
-    <div class="prog-phase" id="prog-phase">${esc(phase||'')}</div>
-    <div class="prog-title" id="prog-title">0</div>
-    <div class="prog-sub" id="prog-sub">${esc(sub)}</div>
-    <div class="prog-bar-track"><div class="prog-bar-fill" id="prog-bar" style="width:0%"></div></div>
-    <div class="prog-fraction" id="prog-fraction">0 / 0</div>`;
-}
-function setProg(done, total, name, phase){
-  const pct=total>0?Math.round(done/total*100):0;
-  const el=id=>document.getElementById(id);
-  if(el('prog-title')) el('prog-title').textContent=done.toLocaleString();
-  if(el('prog-bar')) el('prog-bar').style.width=pct+'%';
-  if(el('prog-fraction')) el('prog-fraction').textContent=`${done.toLocaleString()} / ${total.toLocaleString()}`;
-  if(el('prog-sub')&&name) el('prog-sub').textContent=name;
-  if(el('prog-phase')&&phase) el('prog-phase').textContent=phase;
-}
-function hideProg(){
-  document.getElementById('prog-modal').classList.remove('on');
-}
-
-// DONE
-function showDone(done, folders, errors){
-  const modal=document.getElementById('prog-modal');
-  const card=document.getElementById('prog-card');
-  modal.classList.add('on');
-  const errHtml=errors.length
-    ?`<div style="background:var(--surface);border:1px solid var(--border);padding:12px 16px;max-height:110px;overflow-y:auto;text-align:left;margin-bottom:18px;font-size:10px;color:#c07070;line-height:1.9">
-        ⚠ ${errors.length} error${errors.length!==1?'s':''}: ${errors.slice(0,5).map(esc).join('<br>')}
-      </div>`:
-    '';
+  const errHtml=errors.length?`<div style="background:var(--surface);border:1px solid var(--border);padding:12px 16px;max-height:110px;overflow-y:auto;text-align:left;margin-bottom:18px;font-size:10px;color:#c07070;line-height:1.9">⚠ ${errors.slice(0,5).map(esc).join('<br>')}</div>`:'';
   card.innerHTML=`
     <div style="font-size:50px;margin-bottom:14px">✅</div>
     <div style="font-family:'Playfair Display',serif;font-size:30px;color:var(--white);margin-bottom:8px">All Done!</div>
-    <div style="font-size:11px;color:var(--dim);letter-spacing:.08em;line-height:1.9;margin-bottom:22px">
-      ${done.toLocaleString()} files organized<br>into ${folders.toLocaleString()} folder${folders!==1?'s':''}
-    </div>
+    <div style="font-size:11px;color:var(--dim);letter-spacing:.08em;line-height:1.9;margin-bottom:22px">${done.toLocaleString()} files organized into ${folders.toLocaleString()} folder${folders!==1?'s':''}</div>
     ${errHtml}
     <button onclick="document.getElementById('prog-modal').classList.remove('on')"
-      style="padding:11px 36px;background:var(--accent);color:var(--bg);border:none;font-family:'DM Mono',monospace;font-size:11px;letter-spacing:.22em;text-transform:uppercase;cursor:pointer">
-      Done
-    </button>`;
+      style="padding:11px 36px;background:var(--accent);color:var(--bg);border:none;font-family:'DM Mono',monospace;font-size:11px;letter-spacing:.22em;text-transform:uppercase;cursor:pointer">Done</button>`;
 }
 
 // ═══════════════════════════════════════════════════════
 // SECTION SWITCHING
 // ═══════════════════════════════════════════════════════
 function show(id){
-  ['landing','scanning','library'].forEach(s=>{
-    const el=document.getElementById(s);
-    el.style.display='none';
-  });
+  ['landing','scanning','library'].forEach(s=>{ document.getElementById(s).style.display='none'; });
   const el=document.getElementById(id);
   if(id==='scanning'){ el.style.display='flex'; }
   else if(id==='landing'){ el.style.display='flex'; el.style.flexDirection='column'; el.style.alignItems='center'; el.style.justifyContent='center'; }
@@ -1574,6 +1381,8 @@ function resetApp(){
   document.getElementById('stats').style.display='none';
   document.getElementById('btn-change').style.display='none';
   document.getElementById('btn-org').style.display='none';
+  localStorage.removeItem('luminary_root_name');
+  clearRotations();
   show('landing');
 }
 
